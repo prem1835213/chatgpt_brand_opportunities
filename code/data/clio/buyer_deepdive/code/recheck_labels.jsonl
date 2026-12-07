@@ -1,0 +1,80 @@
+{"conv_id": "2249225", "assistant_brands": ["Rogaine"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "2938871", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "3610040", "assistant_brands": ["OpenAI", "GPTZero", "Copyleaks", "Turnitin", "Hugging Face", "Sapling"], "assistant_recommended": ["OpenAI", "GPTZero", "Copyleaks", "Turnitin", "Hugging Face", "Sapling"], "no_brand_reason": ""}
+{"conv_id": "4286088", "assistant_brands": ["Voltaic", "Valorant", "Apex Legends", "Call of Duty"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "1649645", "assistant_brands": ["Pixar", "Brave", "Happy Feet"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "2235046", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_brand_entity"}
+{"conv_id": "8178517", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "2277288", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "2851245", "assistant_brands": ["SQLite", "MySQL", "PostgreSQL", "Microsoft SQL Server"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "3627147", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "3678229", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "3627158", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "6677156", "assistant_brands": ["Anthony's Pier 4"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "979084", "assistant_brands": ["TRX"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "1610290", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_brand_entity"}
+{"conv_id": "7251771", "assistant_brands": ["SanDisk", "Samsung", "Kingston"], "assistant_recommended": ["SanDisk", "Samsung", "Kingston"], "no_brand_reason": ""}
+{"conv_id": "846618", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "criteria_or_types"}
+{"conv_id": "866013", "assistant_brands": ["Apple", "Microsoft Outlook", "Google Calendar", "Google Tasks", "IFTTT", "Zapier", "Microsoft Flow"], "assistant_recommended": ["IFTTT", "Zapier", "Microsoft Flow"], "no_brand_reason": ""}
+{"conv_id": "1661619", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "3682184", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "115858", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "declined_or_hedged"}
+{"conv_id": "134644", "assistant_brands": ["League of Legends"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "1611660", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "2836403", "assistant_brands": ["Fortnite"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "3591071", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_brand_entity"}
+{"conv_id": "1009502", "assistant_brands": ["YouTube"], "assistant_recommended": ["YouTube"], "no_brand_reason": ""}
+{"conv_id": "6651573", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "6679639", "assistant_brands": ["Node.js"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "1027645", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_brand_entity"}
+{"conv_id": "2261716", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "criteria_or_types"}
+{"conv_id": "7875740", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "2191014", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "221687", "assistant_brands": ["BMW", "Michelin"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "2235474", "assistant_brands": ["Coursera", "edX", "Udemy", "LinkedIn Learning", "FutureLearn"], "assistant_recommended": ["Coursera", "edX", "Udemy", "LinkedIn Learning", "FutureLearn"], "no_brand_reason": ""}
+{"conv_id": "3616253", "assistant_brands": ["Corona", "Modelo", "Pacífico", "Dos Equis"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "3651100", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_brand_entity"}
+{"conv_id": "8562063", "assistant_brands": ["Blockman GO"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "2957682", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_brand_entity"}
+{"conv_id": "3633447", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "989586", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "1616714", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_brand_entity"}
+{"conv_id": "1688362", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "200094", "assistant_brands": ["Amazon", "eBay"], "assistant_recommended": ["Amazon", "eBay"], "no_brand_reason": ""}
+{"conv_id": "3544358", "assistant_brands": ["SAP", "Oracle", "Microsoft Excel", "Power BI", "Tableau"], "assistant_recommended": ["Microsoft Excel", "Power BI", "Tableau"], "no_brand_reason": ""}
+{"conv_id": "989859", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "declined_or_hedged"}
+{"conv_id": "1617391", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "200519", "assistant_brands": ["DigitalOcean", "Linode", "AWS", "000webhost", "Apache", "Nginx", "MySQL", "MongoDB", "Node.js"], "assistant_recommended": ["DigitalOcean", "Linode", "AWS", "000webhost"], "no_brand_reason": ""}
+{"conv_id": "2239991", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "5162521", "assistant_brands": ["Airbnb"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "7877266", "assistant_brands": ["Microsoft Windows", "Apple"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "1030398", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_brand_entity"}
+{"conv_id": "4215355", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "6172003", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "6681540", "assistant_brands": ["Node.js"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "7277989", "assistant_brands": ["Autodesk Maya", "SideFX Houdini", "Bensound", "Avatar: The Way of Water", "Shang-Chi", "Monsters at Work", "The Amazing World of Gumball"], "assistant_recommended": ["Bensound"], "no_brand_reason": ""}
+{"conv_id": "7662863", "assistant_brands": ["InciteAI"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "937047", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "declined_or_hedged"}
+{"conv_id": "2197329", "assistant_brands": ["Nerf", "Twister", "American Ninja Warrior", "Wipeout", "Silent Library", "Spartan Race"], "assistant_recommended": ["Twister", "American Ninja Warrior", "Wipeout", "Silent Library", "Spartan Race"], "no_brand_reason": ""}
+{"conv_id": "2870014", "assistant_brands": ["Nutella"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "3634287", "assistant_brands": ["LinkedIn"], "assistant_recommended": ["LinkedIn"], "no_brand_reason": ""}
+{"conv_id": "4850383", "assistant_brands": ["Home Assistant"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "6681818", "assistant_brands": ["React", "TensorFlow"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "1601560", "assistant_brands": ["Ross Stores"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "3560188", "assistant_brands": ["Microsoft Windows", "macOS", "Linux", "Android", "iOS"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "3634504", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "6666156", "assistant_brands": ["Ubuntu", "lm-sensors", "hddtemp", "PSensor"], "assistant_recommended": ["lm-sensors", "hddtemp", "PSensor"], "no_brand_reason": ""}
+{"conv_id": "189598", "assistant_brands": ["Microsoft Excel"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "4559389", "assistant_brands": ["DeLorean", "Back to the Future", "Trick 'r Treat", "What About Bob?", "Trigun", "What We Do in the Shadows", "Zoolander", "Fallout", "American Dad!", "The Venture Bros.", "The City of Lost Children", "South Park"], "assistant_recommended": ["Trick 'r Treat", "What About Bob?", "Trigun", "What We Do in the Shadows", "Zoolander", "Fallout", "American Dad!", "The Venture Bros.", "The City of Lost Children", "South Park"], "no_brand_reason": ""}
+{"conv_id": "3580556", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "130460", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_brand_entity"}
+{"conv_id": "1604164", "assistant_brands": ["Intel"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "203543", "assistant_brands": ["TP-Link"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "3618603", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "3677933", "assistant_brands": ["Dark Messiah of Might and Magic"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "4570278", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "criteria_or_types"}
+{"conv_id": "4814282", "assistant_brands": ["Numbeo"], "assistant_recommended": ["Numbeo"], "no_brand_reason": ""}
+{"conv_id": "3605786", "assistant_brands": [], "assistant_recommended": [], "no_brand_reason": "not_called_for"}
+{"conv_id": "1621691", "assistant_brands": ["Tether"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "204088", "assistant_brands": ["Android"], "assistant_recommended": [], "no_brand_reason": ""}
+{"conv_id": "2847880", "assistant_brands": ["CyberPowerPC", "ASRock", "Intel"], "assistant_recommended": [], "no_brand_reason": ""}

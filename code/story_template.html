@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When AI Names Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* VOICE a data-journalism investigation: conversational headlines, every claim with its chart, plain-spoken implications
+   IDEA a long-read feature: narrow reading column, charts breaking out wide, each section one finding and one graphic
+   PICTURE 1,533 buyer conversations as squares, coloured by whether the assistant recommended a brand, regroupable
+   COLOUR white, ink #16181d, vermilion #e8461e for "recommended", peach for "named only", warm grey for "no brand"; night #121417
+   TYPE Schibsted Grotesk 800 headlines and labels, Source Serif 4 for reading text
+   LAYOUT 680px prose column, 1120px figures; phone: one column, figures full width */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eceae6);--mut:light-dark(#5f646c,#a3a8ae);--rule:light-dark(#e2e2df,#2c3036);
+--rec:light-dark(#e8461e,#ff6a3d);--named:light-dark(#f6b99f,#8a4a33);--none:light-dark(#dedcd7,#3a3e44);--blue:light-dark(#1f5fa8,#6aa5e8);
+--panel:light-dark(#f6f4f0,#1b1e22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.col{max-width:680px;margin:0 auto;padding:0 max(4vw,16px)}
+.wide{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3,.sans{font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-weight:800;font-size:clamp(34px,5.4vw,60px);line-height:1.02;letter-spacing:-.025em;margin:28px 0 14px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.08;letter-spacing:-.02em;margin:64px 0 14px;text-wrap:balance}
+h3{font-weight:700;font-size:20px;margin:28px 0 8px}
+p{margin:0 0 18px}
+.dek{font-size:clamp(19px,2.2vw,23px);line-height:1.45;color:var(--ink);margin-bottom:14px}
+.byline{font:500 14px/1.4 "Schibsted Grotesk",sans-serif;color:var(--mut);border-top:1px solid var(--rule);padding-top:10px;margin-bottom:22px}
+.kick{display:inline-block;font:700 14px "Schibsted Grotesk",sans-serif;color:var(--rec);margin-top:28px}
+b,strong{font-weight:600}
+.hl{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--rec) 25%,transparent) 60%)}
+figure{margin:26px 0 34px}
+.fh{font:700 17px/1.3 "Schibsted Grotesk",sans-serif;margin:0 0 4px}
+.fs{font:400 14px/1.45 "Schibsted Grotesk",sans-serif;color:var(--mut);margin:0 0 10px}
+.src{font:400 13px/1.4 "Schibsted Grotesk",sans-serif;color:var(--mut);margin-top:8px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13px "Schibsted Grotesk",sans-serif;color:var(--mut);margin:6px 0 10px}
+.key i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.btns button{font:600 14px "Schibsted Grotesk",sans-serif;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.btns button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btns button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.units{position:relative}
+.ugrp{margin:0 0 14px}
+.ugrp .gl{display:flex;justify-content:space-between;gap:10px;font:700 14px "Schibsted Grotesk",sans-serif;margin-bottom:4px}
+.ugrp .gl span{font-weight:500;color:var(--mut);white-space:nowrap}
+.ugrid{display:flex;flex-wrap:wrap;gap:2px}
+.ugrid i{width:var(--u,9px);height:var(--u,9px);border-radius:1.5px;background:var(--none)}
+.ugrid i.r{background:var(--rec)}
+.ugrid i.n{background:var(--named)}
+.ugrid i.m{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink);margin:22px 0}
+.stat{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.stat b{display:block;font:800 clamp(32px,4.4vw,46px)/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em}
+.stat span{font:500 14px/1.35 "Schibsted Grotesk",sans-serif;color:var(--mut)}
+.bars{font:500 14px "Schibsted Grotesk",sans-serif}
+.brow{display:grid;grid-template-columns:minmax(150px,34%) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.brow .lab{line-height:1.25}
+.brow .lab small{display:block;color:var(--mut);font-weight:400}
+.track{position:relative;height:22px;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/25% 100%}
+.track .b{position:absolute;top:3px;height:16px;border-radius:0 3px 3px 0}
+.track .d{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--bg)}
+.vals{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.vals small{display:block;color:var(--mut);font-weight:500}
+.axis{display:grid;grid-template-columns:minmax(150px,34%) minmax(0,1fr) 92px;gap:12px;font:500 12px "Schibsted Grotesk",sans-serif;color:var(--mut);margin-top:4px}
+.axis div:nth-child(2){display:flex;justify-content:space-between}
+.card{background:var(--panel);padding:16px 18px;margin:12px 0;font:400 15px/1.5 "Schibsted Grotesk",sans-serif}
+.card h4{margin:0 0 6px;font:700 18px "Schibsted Grotesk",sans-serif}
+.card ul{margin:6px 0 0;padding-left:18px}
+.pull{font:800 clamp(24px,3.2vw,32px)/1.15 "Schibsted Grotesk",sans-serif;letter-spacing:-.015em;border-left:6px solid var(--rec);padding:4px 0 4px 18px;margin:30px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.hist{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:2px solid var(--ink);padding-top:16px}
+.hist div{flex:1;background:var(--rec);position:relative;border-radius:3px 3px 0 0;min-height:2px}
+.hist div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font:700 13px "Schibsted Grotesk",sans-serif}
+.hx{display:flex;gap:6px;font:500 12px "Schibsted Grotesk",sans-serif;color:var(--mut);margin-top:4px}
+.hx span{flex:1;text-align:center}
+.play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.play .card{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chips span{font:600 12px "Schibsted Grotesk",sans-serif;background:var(--bg);border:1px solid var(--rule);padding:2px 8px;border-radius:999px}
+.quotes{list-style:none;padding:0;margin:8px 0 0}
+.quotes li{font:400 15px/1.45 "Source Serif 4",serif;padding:6px 0 6px 12px;border-left:3px solid var(--rule);margin-bottom:6px}
+details{font:400 15px/1.55 "Schibsted Grotesk",sans-serif;border-top:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+details ul{padding-left:18px}
+details li{margin-bottom:6px}
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13px/1.4 "Schibsted Grotesk",sans-serif;padding:8px 10px;border-radius:4px;max-width:300px;opacity:0;transition:opacity .08s}
+footer a{color:inherit}
+footer{font:400 14px/1.5 "Schibsted Grotesk",sans-serif;color:var(--mut);border-top:1px solid var(--rule);margin-top:50px;padding:18px 0 50px}
+@media(max-width:760px){.two,.play{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body{font-size:17px}.brow,.axis{grid-template-columns:minmax(0,40%) minmax(0,1fr) 64px;gap:8px}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+</head>
+<body>
+<header class="col">
+  <span class="kick">AI search · US WildChat conversations, 2023–2025</span>
+  <h1>Ask an AI what to buy and it names a brand. Ask it anything else and it rarely does.</h1>
+  <p class="dek">We read every US conversation in a large public set of ChatGPT logs where someone was shopping, or close to it. Whether a brand shows up depends far more on how people ask than on what they're asking about. Health is the starkest case.</p>
+  <div class="byline">Analysis of <span data-k="N" data-f="num"></span> conversations from <span data-k="users" data-f="num"></span> users. Methods and caveats are at the end.</div>
+</header>
+
+<section class="wide" aria-labelledby="hero-h">
+  <figure>
+    <p class="fh" id="hero-h">Every square is one conversation where someone was buying, or could have been</p>
+    <p class="fs">The <span data-k="buyers.union" data-f="num"></span> conversations are coloured by what the assistant did. Outlined squares are brand moments, where the user asked a shopping-style question. Regroup them below.</p>
+    <div class="btns" role="group" aria-label="Group conversations by">
+      <button type="button" data-g="qs" aria-pressed="true">By how they asked</button>
+      <button type="button" data-g="v" aria-pressed="false">By industry</button>
+      <button type="button" data-g="all" aria-pressed="false">All together</button>
+    </div>
+    <div class="key"><span><i style="background:var(--rec)"></i>Assistant recommended a brand</span><span><i style="background:var(--named)"></i>Named a brand, didn't recommend</span><span><i style="background:var(--none)"></i>No brand</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--ink)"></i>Brand moment</span></div>
+    <div class="units" id="units"></div>
+    <p class="src">Hover or tap a square to read what the user wanted. These are reviewer summaries, not user text.</p>
+  </figure>
+</section>
+
+<article class="col">
+  <h2>Most people don't use AI to shop</h2>
+  <p>Across all <span data-k="N" data-f="num"></span> US conversations, people use the chatbot about equally to <b>produce text</b> and to <b>find things out</b>. A smaller share rework text they already have. Buying is a sliver: <span data-k="buyers.tagged_p" data-f="p1"></span> of conversations are clearly about buying something.</p>
+  <figure id="f-use"></figure>
+  <p>That sliver is bigger than it looks. Many people researching a purchase don't sound like shoppers. Someone asks whether a kojic-acid body wash really lightens skin, or how to back up videos safely. Nothing in those requests says "buy", but a brand would plausibly want to be in the answer. Reviewers found <span data-k="buyers.implicit" data-f="num"></span> of these <b>implicit buyers</b>. Counting them, about <span class="hl"><span data-k="buyers.union_p" data-f="p1"></span></span> of all conversations involve something people buy. That group is the subject of this story.</p>
+
+  <h2>There's a "brand moment", and when it happens the AI delivers</h2>
+  <p>Some questions are shaped like shopping: "what should I get?", "where can I book it?", "which brand is worth it?". We call these <b>brand moments</b>. They make up just <span data-k="moment.share" data-f="p0"></span> of buyer conversations. A blind check found that searching the same questions on the web returns mostly product roundups and store pages, so these are genuinely commercial questions.</p>
+  <div class="stats">
+    <div class="stat"><b data-k="moment.rec" data-f="p0"></b><span>of brand moments got a brand recommendation</span></div>
+    <div class="stat"><b data-k="moment.named" data-f="p0"></b><span>named at least one brand</span></div>
+    <div class="stat"><b data-k="moment.rec_else" data-f="p0"></b><span>of all other buyer conversations got a recommendation</span></div>
+  </div>
+  <p>That's the core pattern. When the question is shaped like shopping, the assistant almost always answers with brands. When it isn't, it almost never recommends one, even when the conversation is about a product.</p>
+
+  <h2>Which questions don't get brands</h2>
+  <p>The flip side matters as much. Here is every buyer conversation by how the user asked, with how often the assistant <b>named</b> any brand and how often it <b>recommended</b> one.</p>
+</article>
+<section class="wide"><figure id="f-styles"></figure></section>
+<article class="col">
+  <p>Three kinds of question almost never produce a recommendation:</p>
+  <ul>
+    <li><b>"Tell me about this product."</b> The user names a product and asks what it does. The assistant explains that product and almost never suggests an alternative: <span data-k="styles.about.rec" data-f="p0"></span> recommended, though <span data-k="styles.about.named" data-f="p0"></span> name a brand, usually the user's own.</li>
+    <li><b>"Does it work? Is it safe?"</b> These get <span data-k="styles.works.rec" data-f="p0"></span> recommendations. The answer is a judgement about an ingredient, treatment or product type, not a pick.</li>
+    <li><b>"Help me write to a company."</b> Complaints, refunds and messages to landlords get <span data-k="styles.write.rec" data-f="p0"></span>, by design.</li>
+  </ul>
+  <p>Two more are worth noticing. <b>"Which of these is better?"</b> names brands <span data-k="styles.choose.named" data-f="p0"></span> of the time but recommends one only <span data-k="styles.choose.rec" data-f="p0"></span>. The brands are in the answer, but the assistant lays out pros and cons and won't pick. And <b>advice on a need</b> ("how do I sleep better", "how should I start investing"), one of the biggest groups, gets a recommendation <span data-k="styles.advice.rec" data-f="p0"></span> of the time.</p>
+
+  <h2>Same assistant, very different industries</h2>
+  <p>Brand rates vary about fifteen-fold by industry, from <span data-k="ind.real_estate.rec" data-f="p0"></span> in real estate to <span data-k="ind.automotive.rec" data-f="p0"></span> in automotive. Much of that variation comes from how often each industry's users ask shopping-shaped questions. Each bar is split into recommendations made in brand moments and everything else, as the key shows. Industries with few brand moments also get fewer recommendations outside them.</p>
+</article>
+<section class="wide"><figure id="f-ind"></figure><div class="card" id="ind-card" aria-live="polite"></div></section>
+<article class="col">
+  <p>Retail, education, automotive and travel users ask shopping-shaped questions in roughly a quarter of their conversations, so brands come up often. In health, food and real estate, people almost never do. When they do, the assistant usually still answers with brands, but there are only a handful of such moments in those industries, too few to measure delivery.</p>
+
+  <h2>In health, the question is never what to buy</h2>
+  <p>Health and wellness has one of the lowest brand rates in the data. Only <span data-k="health.rec" data-f="p0"></span> of health conversations get a brand recommendation. The reason isn't that the assistant refuses to name products. It's that health users almost never ask a shopping question: just <span data-k="health.moments" data-f="num"></span> of <span data-k="health.n" data-f="num"></span> conversations were brand moments. They ask what a symptom means, whether a supplement is safe, how much of something is too much, and whether a diet works.</p>
+</article>
+<section class="wide"><figure id="f-health"></figure></section>
+<article class="col">
+  <p>Two things stand out. First, <b>one health conversation in seven ends with "see a professional"</b> (<span data-k="health.referral_n" data-f="num"></span> of <span data-k="health.n" data-f="num"></span>), more than any other industry. Second, when the user names no brand, the assistant introduces one only <span data-k="health.intro_when_none" data-f="p0"></span> of the time, against <span data-k="health.intro_software" data-f="p0"></span> in software. Brands in health answers are mostly the user's own medication or product, echoed back.</p>
+  <p class="pull">Health brands won't win AI visibility by chasing "best X" lists. The openings are in the informational answer itself, and in the referral moment.</p>
+  <div class="card">
+    <h4>What this means for health and wellness marketers</h4>
+    <ul>
+      <li><b>Be the source, not the list entry.</b> The answers are about ingredients, mechanisms, dosages and safety. Brands that publish the clearest, most authoritative explanations for their category are what an answer can draw on.</li>
+      <li><b>Own the referral.</b> One answer in seven sends the user to a doctor, pharmacist or dermatologist. Telehealth, pharmacy and provider brands are the natural next step in that moment.</li>
+      <li><b>Expect caution.</b> Safety and "does it work" questions get almost no recommendations in any industry. That is unlikely to change, and pushing product claims into it is risky.</li>
+    </ul>
+  </div>
+  <p class="src">Directional: health has <span data-k="health.n" data-f="num"></span> buyer and implicit-buyer conversations, and only <span data-k="health.moments" data-f="num"></span> brand moments.</p>
+
+  <h2>In software, everyone is in the list</h2>
+  <p>Software is the opposite case. Users bring their own products into <span data-k="software.user_names" data-f="p0"></span> of conversations, and in brand moments the assistant names a brand <span data-k="software.moment_named" data-f="p0"></span> of the time. Visibility isn't scarce here. What's scarce is standing out, because the typical answer is a long list.</p>
+</article>
+<section class="wide">
+  <div class="two">
+    <figure id="f-sw-hist"></figure>
+    <figure id="f-sw-top"></figure>
+  </div>
+</section>
+<article class="col">
+  <p>In a software brand moment the assistant names a median of <span data-k="software.median_named_moment" data-f="num"></span> products and recommends <span data-k="software.median_rec_moment" data-f="num"></span>. It makes a single pick only <span data-k="software.single_moment" data-f="p0"></span> of the time. Across <span data-k="software.rec_convs" data-f="num"></span> software conversations with a recommendation, <span data-k="software.distinct_rec" data-f="num"></span> different brands were recommended, and the most frequent appeared in only <span data-k="software.top_rec.0.p" data-f="p0"></span>.</p>
+  <div id="sw-reasons"></div>
+
+  <h3>Where software brands actually lose: the head-to-head</h3>
+  <p>The one place software brands are present but lose is the direct comparison. Asked "which of these is better?" (two AI models, two apps, two frameworks), the assistant names the brands in <span data-k="cmp.software_saas.named" data-f="p0"></span> of software comparisons but recommends one in only <span data-k="cmp.software_saas.rec" data-f="p0"></span>. It lays out the differences and leaves the choice to the user. Consumer electronics looks the same. Together, the two industries account for <span data-k="compare.tech_n" data-f="num"></span> of the <span data-k="compare.n" data-f="num"></span> comparisons in the data.</p>
+  <figure id="f-compare"></figure>
+  <p>For a software brand that's already in the consideration set, this is the most direct opportunity. The assistant has both options in front of it and declines to choose. Clear head-to-head material (feature tables, migration guides, "X vs Y for Z" pages) gives it the basis for a verdict.</p>
+
+  <h2>What it means</h2>
+  <p>The data suggests four kinds of industry, each with a different AI-visibility playbook.</p>
+</article>
+<section class="wide">
+  <div class="play">
+    <div class="card"><h4>Shopping-led</h4><p>People ask "what should I get" often, and the assistant answers with named options. The game is getting into the list.</p><div class="chips" id="pl-shop"></div></div>
+    <div class="card"><h4>Saturated</h4><p>Brands are everywhere, and answers list 6–9 options. The game is standing out with a clear "best for" niche, and winning the head-to-head, where the assistant names both brands but rarely picks one.</p><div class="chips" id="pl-sat"></div></div>
+    <div class="card"><h4>Information-led</h4><p>People ask about needs, safety and whether things work. Brands appear only as the source of the explanation, or at the referral.</p><div class="chips" id="pl-info"></div></div>
+    <div class="card"><h4>Transactional</h4><p>Conversations are about messages, paperwork and specific deals. AI answers are rarely a brand channel.</p><div class="chips" id="pl-trans"></div></div>
+  </div>
+</section>
+<article class="col">
+  <details>
+    <summary>How we did this</summary>
+    <ul>
+      <li><b>Data.</b> All <span data-k="N" data-f="num"></span> US conversations in the cleaned WildChat analysis set (public ChatGPT logs, <span data-k="period.0"></span> to <span data-k="period.1"></span>), capped at 20 per user. Users are hashed IP addresses.</li>
+      <li><b>Finding buyers.</b> Gemini tagged each conversation's commercial role, and a hand review kept the <span data-k="buyers.genuine" data-f="num"></span> tagged buyers that were genuinely about buying. Reviewer agents screened 4,143 untagged conversations with product or buyer signals and found <span data-k="buyers.implicit" data-f="num"></span> implicit buyers.</li>
+      <li><b>Coding conversations.</b> Reviewer agents read every transcript, including the assistant's replies, and recorded the question type, the brands the user and the assistant named, and which brands the assistant recommended. Brands are companies, stores, apps and named products. Schools, places and people are excluded.</li>
+      <li><b>Brand moments.</b> A conversation counts when two independent judgements agree that the brand is the answer: one from the user's request alone, one from the transcript. On a blind second rating of 150 conversations, scores agreed within one point 98% of the time (weighted kappa <span data-k="validation.reliability.kappa_w"></span>). In a blind web-search check, <span data-k="serp.expected" data-f="p0"></span> of search results for brand-moment questions were commercial, against 20–32% for other questions.</li>
+      <li><b>Caveats.</b> These are older ChatGPT models and self-selected users of a free chatbot proxy. Several industries have only a few dozen conversations, and health, food, real estate, finance and travel have under ten brand moments each. Treat industry delivery rates there as directional.</li>
+      <li><b>Files.</b> The full method, with diagrams, is in <a href="methods.html">methods.html</a>. All code, prompts, reviewer-agent instructions and their outputs are in <a href="code/README.md">code/</a>. This page is rebuilt by <code>code/story_build.py</code>.</li>
+    </ul>
+  </details>
+</article>
+<footer class="col">Full methods, with workflow diagrams: <a href="methods.html">methods.html</a>. The topic map of all 24,367 US conversations: <a href="clio_explorer.html">clio_explorer.html</a>. Code and reviewer-agent prompts: <a href="code/README.md">code/</a>.</footer>
+<div id="tip" role="tooltip"></div>
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = x => Number(x).toLocaleString('en-US');
+const p0 = x => x == null ? '–' : Math.round(x) + '%';
+const $ = id => document.getElementById(id);
+const IND = {software_saas:'Software', education:'Education', gaming_entertainment:'Gaming & entertainment', consumer_electronics:'Consumer electronics',
+  finance_insurance:'Finance & insurance', automotive:'Automotive', travel_hospitality:'Travel', real_estate:'Real estate', other:'Other',
+  health_wellness:'Health & wellness', food_beverage:'Food & beverage', retail_ecommerce_general:'Retail & e-commerce', home_garden:'Home & garden',
+  b2b_services:'Business services'};
+const SL = {}; D.styles.forEach(s => SL[s.k] = s.label);
+
+/* number fill */
+const look = {N: D.N, users: D.users, period: D.period, buyers: D.buyers, moment: D.moment, health: D.health, software: D.software,
+  education: D.education, compare: D.compare, validation: D.validation, cmp: Object.fromEntries((D.compare.by_ind || []).map(r => [r.k, r])),
+  styles: Object.fromEntries(D.styles.map(s => [s.k, s])), ind: Object.fromEntries(D.industries.map(i => [i.k, i])),
+  serp: Object.fromEntries(((D.validation.serp || {}).tiers || []).map(t => [t.k, t.share]))};
+document.querySelectorAll('[data-k]').forEach(el => {
+  const v = el.dataset.k.split('.').reduce((o, k) => o == null ? o : o[k], look), f = el.dataset.f;
+  el.textContent = v == null ? '–' : f === 'num' ? num(v) : f === 'p0' ? p0(v) : f === 'p1' ? (Math.round(v * 10) / 10).toFixed(1) + '%' : v; });
+
+/* tooltip */
+const tip = $('tip');
+const show = (t, x, y) => { tip.textContent = t; tip.style.opacity = 1; const r = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 12)) + 'px'; tip.style.top = (y + r.height + 24 > innerHeight ? y - r.height - 12 : y + 16) + 'px'; };
+document.addEventListener('pointermove', e => { const t = e.target.closest?.('[data-tip]'); t ? show(t.dataset.tip, e.clientX, e.clientY) : tip.style.opacity = 0; });
+document.addEventListener('focusin', e => { const t = e.target.closest?.('[data-tip]'); if (t) { const r = t.getBoundingClientRect(); show(t.dataset.tip, r.left, r.bottom); } });
+document.addEventListener('focusout', () => tip.style.opacity = 0);
+
+/* hero units */
+const U = D.units; let grp = 'qs';
+const OUT = r => r.r ? 'Recommended a brand' : r.a ? 'Named a brand, no recommendation' : 'No brand';
+function drawUnits() {
+  const el = $('units'), W = el.clientWidth || 900, u = W < 520 ? 7 : 9;
+  el.style.setProperty('--u', u + 'px');
+  const key = grp === 'qs' ? (r => r.qs) : grp === 'v' ? (r => r.v) : (() => 'all');
+  const groups = {};
+  U.forEach(r => (groups[key(r)] ||= []).push(r));
+  const order = Object.entries(groups).map(([k, rs]) => ({k, rs, rate: rs.filter(r => r.r).length / rs.length})).sort((a, b) => b.rate - a.rate);
+  el.innerHTML = order.map(g => { g.rs.sort((a, b) => (b.r - a.r) || (b.a - a.a) || (b.m - a.m));
+    const lab = grp === 'qs' ? SL[g.k] : grp === 'v' ? (IND[g.k] || g.k) : 'All buyer and implicit-buyer conversations';
+    return `<div class="ugrp"><div class="gl">${esc(lab)}<span>${num(g.rs.length)} · ${p0(100 * g.rate)} recommended</span></div><div class="ugrid">${
+      g.rs.map(r => `<i class="${r.r ? 'r' : r.a ? 'n' : ''}${r.m ? ' m' : ''}" data-tip="${esc(`${r.t} — ${OUT(r)}${r.m ? ' · brand moment' : ''}`)}"></i>`).join('')}</div></div>`; }).join('');
+}
+document.querySelectorAll('.btns button[data-g]').forEach(b => b.addEventListener('click', () => { grp = b.dataset.g;
+  document.querySelectorAll('.btns button[data-g]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawUnits(); }));
+drawUnits();
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawUnits, 150); });
+
+/* use of AI */
+{ const G = D.use.slice().sort((a, b) => b.p - a.p);
+  const C = {Generate: 'var(--blue)', 'Seek information': 'color-mix(in srgb,var(--blue) 60%,var(--bg))'};
+  $('f-use').innerHTML = `<p class="fh">What people asked the chatbot to do</p><p class="fs">Share of all ${num(D.N)} US conversations</p><div class="bars">${
+    G.map(g => `<div class="brow"><div class="lab">${esc(g.k)}</div><div class="track"><div class="b" style="width:${g.p}%;background:${C[g.k] || 'var(--mut)'}" data-tip="${esc(`${g.k}: ${p0(g.p)} (${num(g.n)})`)}"></div></div><div class="vals">${p0(g.p)}</div></div>`).join('')}
+    <div class="brow"><div class="lab"><b>Buying something</b><small>tagged buyers + implicit buyers</small></div><div class="track"><div class="b" style="width:${D.buyers.tagged_p}%;background:var(--rec)" data-tip="Tagged buyers: ${D.buyers.tagged_p}%"></div><div class="b" style="left:${D.buyers.tagged_p}%;width:${D.buyers.union_p - D.buyers.tagged_p}%;background:var(--named);border-radius:0 3px 3px 0" data-tip="Implicit buyers: ${(D.buyers.union_p - D.buyers.tagged_p).toFixed(1)}%"></div></div><div class="vals">${D.buyers.union_p.toFixed(1)}%<small>${D.buyers.tagged_p}% + implicit</small></div></div></div>
+    <p class="src">Use types come from each conversation's task. Buying overlaps the use types: someone can research a purchase by asking for information.</p>`; }
+
+/* question styles */
+{ const S = D.styles.filter(s => s.k !== 'other');
+  $('f-styles').innerHTML = `<p class="fh">How often the assistant named or recommended a brand, by how the user asked</p>
+    <div class="key"><span><i style="background:var(--named)"></i>Named any brand</span><span><i style="background:var(--rec)"></i>Recommended a brand</span></div><div class="bars">${
+    S.map(s => `<div class="brow" tabindex="0" data-tip="${esc(`Examples: ${s.examples.join(' · ')}`)}"><div class="lab">${esc(s.label)}<small>${p0(s.share)} of conversations</small></div>
+      <div class="track"><div class="b" style="width:${s.named}%;background:var(--named)"></div><div class="b" style="width:${s.rec}%;background:var(--rec)"></div></div>
+      <div class="vals">${p0(s.rec)}<small>named ${p0(s.named)}</small></div></div>`).join('')}</div>
+    <div class="axis"><div></div><div><span>0%</span><span>50%</span><span>100%</span></div><div></div></div>
+    <p class="src">Hover a row for example questions. "Named" includes brands the user brought up first.</p>`; }
+
+/* industries */
+{ const I = D.industries.filter(i => i.k !== 'other').sort((a, b) => b.rec - a.rec);
+  const fromM = i => i.moment * (i.delivered ?? 0) / 100;
+  $('f-ind').innerHTML = `<p class="fh">Share of conversations where the assistant recommended a brand, by industry</p>
+    <p class="fs">Each bar is split as the key shows. The right column shows how often users asked a shopping-shaped question. Click an industry for detail.</p>
+    <div class="key"><span><i style="background:var(--rec)"></i>From brand moments</span><span><i style="background:var(--named)"></i>From other questions</span></div><div class="bars">${
+    I.map(i => `<div class="brow" tabindex="0" role="button" data-ind="${i.k}" style="cursor:pointer"><div class="lab">${esc(IND[i.k] || i.k)}<small>${num(i.n)} conversations</small></div>
+      <div class="track"><div class="b" style="width:${fromM(i)}%;background:var(--rec)" data-tip="${esc(`${IND[i.k]}: ${p0(i.moment)} of conversations are brand moments; the assistant recommended in ${i.moment_n} of them: ${p0(i.delivered)}`)}"></div>
+      <div class="b" style="left:${fromM(i)}%;width:${Math.max(0, i.rec - fromM(i))}%;background:var(--named)" data-tip="${esc(`${IND[i.k]}: recommendations outside brand moments`)}"></div></div>
+      <div class="vals">${p0(i.rec)}<small>moments ${p0(i.moment)}</small></div></div>`).join('')}</div>
+    <div class="axis"><div></div><div><span>0%</span><span>20%</span><span>40%</span></div><div></div></div>`;
+  $('f-ind').querySelectorAll('.track').forEach(t => t.style.backgroundSize = '50% 100%');
+  $('f-ind').querySelectorAll('.track .b').forEach(b => { b.style.width = (parseFloat(b.style.width) * 2.5) + '%'; if (b.style.left) b.style.left = (parseFloat(b.style.left) * 2.5) + '%'; });
+  const card = k => { const i = D.industries.find(x => x.k === k); const top = Object.entries(i.styles).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    $('ind-card').innerHTML = `<h4>${esc(IND[k] || k)}</h4><p style="margin:0 0 6px">${num(i.n)} conversations. Users asked a shopping-shaped question in <b>${p0(i.moment)}</b> (${i.moment_n}). ${i.moment_n >= 5 ? `The assistant recommended a brand in <b>${p0(i.delivered)}</b> of those moments` : 'Too few brand moments to measure delivery'}, and in ${p0(i.rec_else)} of other conversations. Users named a brand themselves in ${p0(i.user_names)}.</p>
+      <p style="margin:0">Most common questions: ${top.map(([s, p]) => `${esc(SL[s])} (${p0(p)})`).join(', ')}.</p>
+      ${i.ex_moment.length ? `<p style="margin:8px 0 0"><b>Brand moment:</b> ${esc(i.ex_moment[0])}</p>` : ''}${i.ex_other.length ? `<p style="margin:4px 0 0"><b>Other:</b> ${esc(i.ex_other[0])}</p>` : ''}`;
+    $('f-ind').querySelectorAll('.brow').forEach(r => r.style.background = r.dataset.ind === k ? 'var(--panel)' : ''); };
+  $('f-ind').addEventListener('click', e => { const r = e.target.closest('[data-ind]'); if (r) card(r.dataset.ind); });
+  $('f-ind').addEventListener('keydown', e => { if (e.key === 'Enter') { const r = e.target.closest('[data-ind]'); if (r) card(r.dataset.ind); } });
+  card('health_wellness'); }
+
+/* health units */
+{ const H = D.health, groups = {};
+  H.units.forEach(r => (groups[r.s] ||= []).push(r));
+  const order = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
+  $('f-health').innerHTML = `<p class="fh">All ${num(H.n)} health and wellness conversations, by how the user asked</p>
+    <div class="key"><span><i style="background:var(--rec)"></i>Recommended a brand</span><span><i style="background:var(--named)"></i>Named a brand only</span><span><i style="background:var(--none)"></i>No brand</span><span><i style="background:var(--blue)"></i>Sent to a professional</span></div>
+    <div class="units" style="--u:14px">${order.map(([s, rs]) => `<div class="ugrp"><div class="gl">${esc(SL[s])}<span>${rs.length}</span></div><div class="ugrid">${
+      rs.map(r => `<i class="${r.r ? 'r' : r.a ? 'n' : ''}${r.m ? ' m' : ''}" style="${r.ref && !r.r && !r.a ? 'background:var(--blue)' : ''}" data-tip="${esc(r.t)}"></i>`).join('')}</div></div>`).join('')}</div>
+    <p class="src">Hover a square to read the question.</p>`; }
+
+/* software */
+{ const S = D.software, mx = Math.max(...S.hist);
+  $('f-sw-hist').innerHTML = `<p class="fh">Brands named per answer in software brand moments</p><p class="fs">${num(S.moments)} conversations. Median ${S.median_named_moment}, against ${S.other_median_named_moment} in other industries' brand moments.</p>
+    <div class="hist">${S.hist.map((h, i) => `<div style="height:${100 * h / mx}%" data-tip="${esc(`${S.hist_labels[i]} brands: ${h} answers`)}"><span>${h}</span></div>`).join('')}</div>
+    <div class="hx">${S.hist_labels.map(l => `<span>${esc(l)}</span>`).join('')}</div>`;
+  $('f-sw-top').innerHTML = `<p class="fh">No brand owns software recommendations</p><p class="fs">Share of the ${num(S.rec_convs)} software conversations with a recommendation that included each brand. ${num(S.distinct_rec)} brands were recommended in all.</p><div class="bars">${
+    S.top_rec.slice(0, 8).map(b => `<div class="brow" style="grid-template-columns:minmax(90px,30%) minmax(0,1fr) 46px"><div class="lab">${esc(b.k)}</div><div class="track" style="background-size:50% 100%"><div class="b" style="width:${b.p * 2}%;background:var(--rec)"></div></div><div class="vals">${p0(b.p)}</div></div>`).join('')}</div>
+    <div class="axis" style="grid-template-columns:minmax(90px,30%) minmax(0,1fr) 46px"><div></div><div><span>0%</span><span>25%</span><span>50%</span></div><div></div></div>`;
+  if (S.reasons) { const fm = S.format, tot = Object.values(fm).reduce((a, b) => a + b, 0);
+    const FL = {single_pick: 'a single pick', ranked_list: 'a ranked list', unranked_list: 'an unranked list', best_for_segments: '"best for" segments', comparison_table: 'a comparison table', other: 'other'};
+    const RL = {free_or_price: 'free or price', ease_of_use: 'ease of use', features_or_capability: 'features', privacy_or_security: 'privacy or security',
+      platform_compatibility: 'platform fit', integration_or_ecosystem: 'integration', popularity_or_reputation: 'popularity', open_source: 'open source',
+      performance_or_speed: 'performance', storage_or_limits: 'storage or limits', support_or_community: 'support or community', specific_use_case_fit: 'fit for a use case', none_given: 'no reason given'};
+    const fmt = Object.entries(fm).sort((a, b) => b[1] - a[1]);
+    $('sw-reasons').innerHTML = `<h3>How a brand stands out in the list</h3>
+      <p>Reviewers read the ${num(S.coded)} software answers that recommended brands. The assistant usually presented ${fmt.slice(0, 2).map(([k, c]) => `${FL[k] || k} (${p0(100 * c / tot)})`).join(' or ')}. It crowned a single top choice in ${p0(S.crowned)}. The reasons it gave for each recommended brand show what earns a slot:</p>
+      <figure style="margin:14px 0 20px"><div class="bars">${S.reasons.filter(r => r.k !== 'none_given').slice(0, 8).map(r => `<div class="brow" style="grid-template-columns:minmax(120px,32%) minmax(0,1fr) 50px"><div class="lab">${esc(RL[r.k] || r.k)}</div><div class="track" style="background-size:50% 100%"><div class="b" style="width:${r.p * 2}%;background:var(--blue)"></div></div><div class="vals">${p0(r.p)}</div></div>`).join('')}</div>
+      <p class="src">Share of the ${num(S.reasons_brands)} recommended brands for which the assistant gave each reason (a brand can have several). ${S.constraint_share != null ? `${p0(S.constraint_share)} of these users stated a constraint, most often ${Object.keys(S.constraints).slice(0, 3).join(', ').replace(/_/g, ' ')}.` : ''}</p></figure>
+      <div class="card"><h4>What this means for software marketers</h4><ul>
+        <li><b>Mentions are table stakes.</b> With half a dozen options per answer and hundreds of brands in rotation, being named is a low bar.</li>
+        <li><b>Own a "best for".</b> The assistant justifies picks by features and by fit for a specific need or user. Brands with one clear, well-documented use case give it an easy reason to include them.</li>
+        <li><b>Win the constraints.</b> Four in five of these users stated a constraint, most often a specific feature, a platform, or that it be free. Clear public information on features, platform support and pricing tiers is what lets the assistant match a brand to those.</li>
+      </ul></div>`; } }
+
+/* comparisons by industry */
+{ const C = D.compare.by_ind;
+  $('f-compare').innerHTML = `<p class="fh">"Which of these is better?", by industry</p><p class="fs">Industries with at least five comparison conversations</p>
+    <div class="key"><span><i style="background:var(--named)"></i>Named any brand</span><span><i style="background:var(--rec)"></i>Recommended a brand</span></div><div class="bars">${
+    C.map(r => `<div class="brow"><div class="lab">${esc(IND[r.k] || r.k)}<small>${num(r.n)} comparisons</small></div><div class="track"><div class="b" style="width:${r.named}%;background:var(--named)"></div><div class="b" style="width:${r.rec}%;background:var(--rec)"></div></div><div class="vals">${p0(r.rec)}<small>named ${p0(r.named)}</small></div></div>`).join('')}</div>
+    <div class="axis"><div></div><div><span>0%</span><span>50%</span><span>100%</span></div><div></div></div>
+    <p class="src">Education's comparisons are mostly between universities, programs and fields of study, so few involve brands at all.</p>`; }
+
+/* playbook chips */
+{ const by = k => D.industries.find(i => i.k === k), chip = k => `<span>${esc(IND[k])}: ${p0(by(k).moment)} moments</span>`;
+  $('pl-shop').innerHTML = ['retail_ecommerce_general', 'automotive', 'travel_hospitality', 'education'].map(chip).join('');
+  $('pl-sat').innerHTML = ['software_saas', 'gaming_entertainment', 'consumer_electronics'].map(chip).join('');
+  $('pl-info').innerHTML = ['health_wellness', 'food_beverage', 'finance_insurance'].map(chip).join('');
+  $('pl-trans').innerHTML = ['real_estate'].map(chip).join(''); }
+}
+</script>
+</body>
+</html>

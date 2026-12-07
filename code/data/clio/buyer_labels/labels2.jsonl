@@ -1,0 +1,215 @@
+{"conv_id": "5119454", "primary": "Where to buy or book", "secondary": ["Price, cost or affordability"], "stage": "purchase", "is_buyer": true}
+{"conv_id": "5122850", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "5127571", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "5128293", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "5131034", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "5143946", "primary": "Recommend options", "secondary": ["Where to buy or book"], "stage": "explore", "is_buyer": true}
+{"conv_id": "5144884", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "5162521", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "5166688", "primary": "Write to a seller or provider", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "5909446", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "5940305", "primary": "Product or plan details", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6055615", "primary": "Set up, use or fix something bought", "secondary": ["Where to buy or book"], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6075616", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6075748", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6075918", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6076698", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6108583", "primary": "Product or plan details", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6121396", "primary": "Compare specific options", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6150240", "primary": "Compare specific options", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6151524", "primary": "Where to buy or book", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "6153537", "primary": "Write to a seller or provider", "secondary": ["Set up, use or fix something bought"], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6156584", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "6159412", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "6162075", "primary": "Compare specific options", "secondary": ["Product or plan details"], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6164583", "primary": "Reviews, reputation or legitimacy", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6164879", "primary": "Reviews, reputation or legitimacy", "secondary": ["Set up, use or fix something bought"], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6168078", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "6169914", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6172003", "primary": "Set up, use or fix something bought", "secondary": ["Price, cost or affordability"], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6174219", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "6174916", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6175031", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6181107", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6181647", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6181704", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6181755", "primary": "Product or plan details", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6182141", "primary": "Compare specific options", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6182425", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6182520", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6189076", "primary": "Recommend options", "secondary": ["Reviews, reputation or legitimacy", "Product or plan details"], "stage": "explore", "is_buyer": true}
+{"conv_id": "6202727", "primary": "Write to a seller or provider", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6213196", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "6213563", "primary": "Recommend options", "secondary": [], "stage": "evaluate", "is_buyer": false}
+{"conv_id": "6573295", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6576364", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6577609", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": false}
+{"conv_id": "6578395", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6579013", "primary": "Compare specific options", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6579050", "primary": "Compare specific options", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6579300", "primary": "Write to a seller or provider", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6579697", "primary": "Where to buy or book", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "6589480", "primary": "Write to a seller or provider", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6595164", "primary": "Recommend options", "secondary": ["Compare specific options"], "stage": "explore", "is_buyer": true}
+{"conv_id": "6599761", "primary": "Compare specific options", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6604689", "primary": "Compare specific options", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6605533", "primary": "Recommend options", "secondary": ["Reviews, reputation or legitimacy"], "stage": "explore", "is_buyer": true}
+{"conv_id": "6605556", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6607714", "primary": "Price, cost or affordability", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6616011", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "6616080", "primary": "Write to a seller or provider", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6616982", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6617502", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6618754", "primary": "Set up, use or fix something bought", "secondary": ["Where to buy or book"], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6622252", "primary": "Price, cost or affordability", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6623987", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6624430", "primary": "Price, cost or affordability", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6624569", "primary": "Where to buy or book", "secondary": [], "stage": "purchase", "is_buyer": true}
+{"conv_id": "6628410", "primary": "Product or plan details", "secondary": [], "stage": "evaluate", "is_buyer": false}
+{"conv_id": "6636791", "primary": "Other", "secondary": [], "stage": "post_purchase", "is_buyer": false}
+{"conv_id": "6646835", "primary": "Compare specific options", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "6652651", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6652793", "primary": "Write to a seller or provider", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6664435", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "6669957", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "6678880", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "6681633", "primary": "Other", "secondary": [], "stage": "evaluate", "is_buyer": false}
+{"conv_id": "6681954", "primary": "Other", "secondary": [], "stage": "evaluate", "is_buyer": false}
+{"conv_id": "7227886", "primary": "Product or plan details", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7227912", "primary": "Compare specific options", "secondary": ["Reviews, reputation or legitimacy"], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7229123", "primary": "Product or plan details", "secondary": ["Set up, use or fix something bought"], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7229485", "primary": "Where to buy or book", "secondary": ["Set up, use or fix something bought"], "stage": "purchase", "is_buyer": true}
+{"conv_id": "7235261", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "7237255", "primary": "Price, cost or affordability", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7239679", "primary": "Price, cost or affordability", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7241265", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "7244525", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7248838", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "7250047", "primary": "Other", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "7251771", "primary": "Compare specific options", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7256153", "primary": "Refund, cancel or complain", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "7262464", "primary": "Where to buy or book", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7264315", "primary": "Write to a seller or provider", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "7264460", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7264478", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7264957", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7265599", "primary": "Price, cost or affordability", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7266075", "primary": "Where to buy or book", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7266429", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": true}
+{"conv_id": "7270918", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7272569", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7276920", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7277959", "primary": "Reviews, reputation or legitimacy", "secondary": ["Product or plan details"], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7287143", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "7617761", "primary": "Product or plan details", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7618113", "primary": "Product or plan details", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7622235", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7625777", "primary": "Product or plan details", "secondary": ["Where to buy or book"], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7665034", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7665073", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7669708", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7850038", "primary": "Price, cost or affordability", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7860072", "primary": "Price, cost or affordability", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7865502", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "7875740", "primary": "Price, cost or affordability", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7876520", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7877030", "primary": "Price, cost or affordability", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7877266", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": true}
+{"conv_id": "7877817", "primary": "Recommend options", "secondary": ["Set up, use or fix something bought"], "stage": "explore", "is_buyer": true}
+{"conv_id": "7878632", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "7878850", "primary": "Product or plan details", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "7884973", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "7887253", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "7893937", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "8133256", "primary": "Product or plan details", "secondary": ["Recommend options"], "stage": "explore", "is_buyer": true}
+{"conv_id": "8139739", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "8140554", "primary": "Write to a seller or provider", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "8144568", "primary": "Product or plan details", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "8146994", "primary": "Compare specific options", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "8149587", "primary": "Compare specific options", "secondary": ["Product or plan details"], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "8159270", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "8164669", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "8168677", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "8169002", "primary": "Price, cost or affordability", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "8170710", "primary": "Other", "secondary": ["Recommend options"], "stage": "explore", "is_buyer": true}
+{"conv_id": "8173302", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "8176199", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": true}
+{"conv_id": "8178810", "primary": "Price, cost or affordability", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "846618", "primary": "Recommend options", "secondary": ["Product or plan details"], "stage": "explore", "is_buyer": true}
+{"conv_id": "8546612", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "8547590", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "8571324", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "8584017", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "8585217", "primary": "Product or plan details", "secondary": [], "stage": "purchase", "is_buyer": true}
+{"conv_id": "862951", "primary": "Write to a seller or provider", "secondary": [], "stage": "purchase", "is_buyer": true}
+{"conv_id": "8656778", "primary": "Recommend options", "secondary": ["Price, cost or affordability"], "stage": "explore", "is_buyer": true}
+{"conv_id": "865705", "primary": "Other", "secondary": ["Recommend options"], "stage": "explore", "is_buyer": true}
+{"conv_id": "865868", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "866000", "primary": "Where to buy or book", "secondary": [], "stage": "purchase", "is_buyer": true}
+{"conv_id": "866340", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "866517", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "8667819", "primary": "Product or plan details", "secondary": ["Recommend options"], "stage": "explore", "is_buyer": true}
+{"conv_id": "868164", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "870173", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "870310", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "8709810", "primary": "Recommend options", "secondary": ["Compare specific options"], "stage": "explore", "is_buyer": true}
+{"conv_id": "8719561", "primary": "Other", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "8723261", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "8724855", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "8732624", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "874346", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "8745024", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "8752078", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "8760699", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "8788002", "primary": "Compare specific options", "secondary": ["Recommend options", "Where to buy or book"], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "879901", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "881188", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "881496", "primary": "Product or plan details", "secondary": ["Where to buy or book"], "stage": "explore", "is_buyer": true}
+{"conv_id": "882394", "primary": "Recommend options", "secondary": ["Product or plan details", "Price, cost or affordability"], "stage": "explore", "is_buyer": true}
+{"conv_id": "887960", "primary": "Product or plan details", "secondary": ["Recommend options"], "stage": "explore", "is_buyer": true}
+{"conv_id": "888254", "primary": "Product or plan details", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "893618", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "893912", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "896769", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "899836", "primary": "Price, cost or affordability", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "902843", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "906140", "primary": "Refund, cancel or complain", "secondary": ["Write to a seller or provider"], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "908079", "primary": "Product or plan details", "secondary": [], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "909610", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "910498", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "910918", "primary": "Write to a seller or provider", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "913953", "primary": "Recommend options", "secondary": ["Price, cost or affordability"], "stage": "explore", "is_buyer": true}
+{"conv_id": "914267", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "914292", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "915163", "primary": "Product or plan details", "secondary": ["Price, cost or affordability"], "stage": "explore", "is_buyer": true}
+{"conv_id": "915296", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "918738", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "921010", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "923776", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "930906", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "931320", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "933231", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "939869", "primary": "Recommend options", "secondary": ["Price, cost or affordability"], "stage": "explore", "is_buyer": true}
+{"conv_id": "942267", "primary": "Write to a seller or provider", "secondary": [], "stage": "purchase", "is_buyer": true}
+{"conv_id": "942446", "primary": "Product or plan details", "secondary": ["Recommend options"], "stage": "evaluate", "is_buyer": true}
+{"conv_id": "943773", "primary": "Recommend options", "secondary": ["Reviews, reputation or legitimacy"], "stage": "explore", "is_buyer": true}
+{"conv_id": "951769", "primary": "Write to a seller or provider", "secondary": [], "stage": "purchase", "is_buyer": true}
+{"conv_id": "952394", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "954209", "primary": "Other", "secondary": [], "stage": "unclear", "is_buyer": false}
+{"conv_id": "956606", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "959041", "primary": "Recommend options", "secondary": ["Where to buy or book", "Price, cost or affordability"], "stage": "explore", "is_buyer": true}
+{"conv_id": "961260", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "964481", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "969879", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": false}
+{"conv_id": "971160", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "972153", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "972219", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "973452", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "974573", "primary": "Write to a seller or provider", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "985496", "primary": "Write to a seller or provider", "secondary": ["Price, cost or affordability"], "stage": "explore", "is_buyer": true}
+{"conv_id": "985798", "primary": "Product or plan details", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "988039", "primary": "Set up, use or fix something bought", "secondary": [], "stage": "post_purchase", "is_buyer": true}
+{"conv_id": "989586", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "989859", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}
+{"conv_id": "996180", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": false}
+{"conv_id": "996904", "primary": "Recommend options", "secondary": [], "stage": "explore", "is_buyer": true}

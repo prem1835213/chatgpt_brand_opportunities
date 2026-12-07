@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clio map: US WildChat conversations</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f7f5; --surface-1: #ffffff; --surface-2: #f1f1ee; --border: #e2e2dd;
+  --text-primary: #191919; --text-secondary: #666666; --text-tertiary: #8a8a85;
+  --accent: #257de0; --accent-soft: #e6f0fc;
+  --buyer: #257de0; --seller: #f47230; --none: #c9c9c4;
+  --bar: #6aabf1; --grid: #ececE8;
+  --serious: #f18a59; --serious-bg: #fdeee6; --serious-ink: #9a3d10;
+  --seq-b: #cce3fd,#9dc8f7,#6aabf1,#338ced,#2370cd,#1757ac,#0e3d7e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121212; --surface-1: #191919; --surface-2: #222222; --border: #333333;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --text-tertiary: #7a7a7a;
+    --accent: #338ced; --accent-soft: #1b2a3d;
+    --buyer: #338ced; --seller: #e76624; --none: #4a4a4a;
+    --bar: #338ced; --grid: #2a2a2a;
+    --serious-bg: #3a2418; --serious-ink: #f4b08e;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+       background: var(--bg); color: var(--text-primary); }
+header { padding: 16px 24px 0; }
+h1 { font-size: 19px; margin: 0 0 2px; font-weight: 650; }
+.sub { color: var(--text-secondary); font-size: 12.5px; }
+nav.tabs { display: flex; gap: 4px; margin-top: 12px; border-bottom: 1px solid var(--border); }
+nav.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px;
+  font: inherit; color: var(--text-secondary); cursor: pointer; }
+nav.tabs button.on { color: var(--text-primary); border-bottom-color: var(--accent); font-weight: 600; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 24px;
+  background: var(--surface-1); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+.filters label { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+select, input[type=search] { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+input[type=search] { width: 220px; }
+button.lnk { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; font-size: 12.5px; padding: 0; }
+.count { margin-left: auto; font-size: 12.5px; color: var(--text-secondary); }
+main { padding: 16px 24px 40px; }
+.view { display: none; } .view.on { display: block; }
+.explore { display: grid; grid-template-columns: minmax(380px, 44%) 1fr; gap: 16px; align-items: start; }
+.panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; }
+.tree { max-height: calc(100vh - 190px); overflow: auto; position: sticky; top: 64px; }
+.trow { display: grid; grid-template-columns: 1fr 64px 70px 74px; gap: 8px; align-items: center;
+  padding: 5px 10px; cursor: pointer; border-bottom: 1px solid var(--grid); }
+.trow:hover { background: var(--surface-2); }
+.trow.sel { background: var(--accent-soft); }
+.trow.head { position: sticky; top: 0; background: var(--surface-1); z-index: 1; cursor: default;
+  font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: .03em; }
+.tname { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.tname span.t { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+.chev { width: 16px; flex: none; color: var(--text-tertiary); font-size: 10px; text-align: center; }
+.lv2 .t { font-weight: 600; } .lv1 .t { font-weight: 500; }
+.num { text-align: right; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.share { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.share i { display: block; height: 6px; border-radius: 0 3px 3px 0; background: var(--bar); }
+.mix { display: flex; height: 8px; border-radius: 3px; overflow: hidden; gap: 1px; background: var(--surface-1); }
+.mix b { display: block; height: 100%; }
+.muted { color: var(--text-tertiary); }
+.flag { font-size: 11px; color: var(--serious-ink); }
+.detail { padding: 18px 20px; min-height: 400px; }
+.crumbs { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.crumbs a { color: var(--accent); cursor: pointer; text-decoration: none; }
+.detail h2 { font-size: 18px; margin: 0 0 4px; }
+.lvl { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-tertiary); }
+.desc { color: var(--text-secondary); margin: 6px 0 12px; max-width: 75ch; }
+.note { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 8px;
+  background: var(--serious-bg); color: var(--serious-ink); font-size: 12.5px; margin: 8px 0; }
+.note .ic { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0 16px; }
+.kpi { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; }
+.kpi .v { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpi .k { font-size: 11.5px; color: var(--text-secondary); }
+h3 { font-size: 13px; margin: 18px 0 8px; font-weight: 650; }
+h3 .muted { font-weight: 400; }
+.stack { display: flex; height: 22px; border-radius: 4px; overflow: hidden; gap: 2px; }
+.stack div { height: 100%; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.hbar { display: grid; grid-template-columns: 150px 1fr 52px; gap: 8px; align-items: center; font-size: 12.5px; padding: 2px 0; }
+.hbar .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbar .track { height: 10px; }
+.hbar .fill { height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; font-weight: 500; color: var(--text-tertiary); font-size: 11px; text-transform: uppercase;
+  letter-spacing: .03em; padding: 6px 6px; border-bottom: 1px solid var(--border); }
+td { padding: 6px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--surface-2); }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.convs { display: flex; flex-direction: column; gap: 8px; }
+.conv { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+.conv .r { margin-bottom: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11.5px; }
+.chip { background: var(--surface-2); border-radius: 10px; padding: 1px 8px; color: var(--text-secondary); }
+.chip.buyer { box-shadow: inset 3px 0 0 var(--buyer); }
+.chip.seller_marketer { box-shadow: inset 3px 0 0 var(--seller); }
+.chip.id { font-family: ui-monospace, Menlo, monospace; }
+.row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.more { margin-top: 10px; }
+.map-wrap { padding: 12px; }
+#map svg { width: 100%; height: auto; display: block; }
+#map circle { stroke: var(--surface-1); stroke-width: 2; cursor: pointer; }
+#map circle:hover { stroke: var(--text-primary); }
+#map text { font-size: 11px; fill: var(--text-primary); pointer-events: none; paint-order: stroke;
+  stroke: var(--surface-1); stroke-width: 3px; }
+.grad { width: 160px; height: 10px; border-radius: 3px; display: inline-block; vertical-align: middle; margin: 0 6px; }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; max-width: 320px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12); display: none; z-index: 20; }
+#tip b { font-weight: 600; }
+.land { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.land .panel { padding: 14px 16px; }
+.about { max-width: 80ch; padding: 18px 22px; }
+.about li { margin-bottom: 4px; }
+@media (max-width: 1000px) { .explore, .land, .cols { grid-template-columns: 1fr; } .tree { position: static; max-height: 50vh; }
+  .kpis { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>What US users ask the assistant for: a Clio-style map of WildChat</h1>
+  <div class="sub" id="sub"></div>
+  <nav class="tabs" id="tabs">
+    <button data-v="explore" class="on">Explore clusters</button>
+    <button data-v="map">Map</button>
+    <button data-v="commerce">Commercial landscape</button>
+    <button data-v="about">Method &amp; caveats</button>
+  </nav>
+</header>
+<div class="filters">
+  <label>Commercial role <select id="fRole"></select></label>
+  <label>Industry <select id="fInd"></select></label>
+  <label>Chat model <select id="fMod"></select></label>
+  <label>Intent <select id="fIntent"></select></label>
+  <label>Interaction <select id="fMode"></select></label>
+  <label><input type="checkbox" id="fNoAuto"> Exclude templated / bot traffic</label>
+  <label><input type="checkbox" id="fNoExpl"> Exclude explicit</label>
+  <label>Find cluster <input type="search" id="fFind" placeholder="Search cluster names…"></label>
+  <button class="lnk" id="reset">Reset filters</button>
+  <span class="count" id="count"></span>
+</div>
+<main>
+  <section class="view on" id="v-explore">
+    <div class="explore">
+      <div class="panel tree" id="tree"></div>
+      <div class="panel detail" id="detail"></div>
+    </div>
+  </section>
+  <section class="view" id="v-map">
+    <div class="panel map-wrap">
+      <div class="row">
+        <label class="sub">Colour by <select id="mapColor"><option value="b">% buyer</option><option value="s">% seller / marketer</option></select></label>
+        <span class="sub" id="mapLegend"></span>
+      </div>
+      <div id="map"></div>
+      <div class="sub" id="mapNote"></div>
+    </div>
+  </section>
+  <section class="view" id="v-commerce"><div id="commerce"></div></section>
+  <section class="view" id="v-about"><div class="panel about" id="about"></div></section>
+</main>
+<div id="tip"></div>
+<script>
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (x, d = 0) => (isFinite(x) ? (100 * x).toFixed(d) : "–") + "%";
+const fmt = n => n.toLocaleString("en-US");
+const N = D.conv.id.length, NODES = D.nodes, C = D.conv;
+const ROLE_LABEL = {buyer: "Buyer", seller_marketer: "Seller / marketer", none: "Neither"};
+const IND_NAMES = {consumer_electronics: "Consumer electronics", software_saas: "Software / SaaS", automotive: "Automotive",
+  travel_hospitality: "Travel & hospitality", finance_insurance: "Finance & insurance", health_wellness: "Health & wellness",
+  beauty_personal_care: "Beauty & personal care", fashion_apparel: "Fashion & apparel", food_beverage: "Food & beverage",
+  home_garden: "Home & garden", education: "Education", gaming_entertainment: "Gaming & entertainment", real_estate: "Real estate",
+  retail_ecommerce_general: "Retail / e-commerce", b2b_services: "B2B services", other: "Other industry", none: "No industry"};
+const IND_LABEL = s => IND_NAMES[s] || s;
+const LEVEL_LABEL = l => l === 0 ? "Base cluster" : (l === D.levels_top ? "Top-level cluster" : `Level ${l} cluster`);
+const INTENT_LABEL = {learn_understand: "Learn / understand", create_content: "Create content", work_task: "Get a work or school task done",
+  solve_problem: "Solve a problem", decide_or_buy: "Decide or buy", entertainment_roleplay: "Entertainment / role-play",
+  personal_advice_support: "Personal advice / support", test_ai: "Test the AI", unclear_other: "Unclear / other"};
+const MODE_LABEL = {directive: "Directive (hand off task)", feedback_loop: "Feedback loop", task_iteration: "Task iteration",
+  learning: "Learning", validation: "Validation", none: "No real task"};
+const FLAG_LABEL = {automated_or_templated: "Templated / bot-like prompt", explicit_content: "Explicit content",
+  user_dissatisfied: "User dissatisfied", asst_gives_prices: "Assistant gives prices", asst_compares_options: "Assistant compares options",
+  asst_single_recommendation: "Assistant makes one recommendation", asst_asks_clarifying: "Assistant asks a clarifying question",
+  asst_declines_or_hedges: "Assistant declines or hedges", asst_outdated_caveat: "Assistant warns info may be out of date"};
+const FBIT = Object.fromEntries(D.dict.flags.map((f, i) => [f, 1 << i]));
+const has = (i, f) => (C.flags[i] & FBIT[f]) !== 0;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// ---------- structure
+const maxLevel = Math.max(...Object.values(NODES).filter(n => n.id !== "root").map(n => n.level));
+D.levels_top = maxLevel;
+const ancestors = {}; // base index -> [ids from base to root]
+D.l0.forEach((id, i) => { const a = []; let c = id; while (c) { a.push(c); c = NODES[c].parent; } ancestors[i] = a; });
+const baseOf = {}; // node id -> Set of base indices
+D.l0.forEach((id, i) => ancestors[i].forEach(a => (baseOf[a] ??= new Set()).add(i)));
+const OTHER = "other:"; // pseudo node for small clusters under a parent
+function kids(id) {
+  if (id.startsWith(OTHER)) return [];
+  const ch = NODES[id].children || [];
+  const big = ch.filter(c => NODES[c].meets_size), small = ch.filter(c => !NODES[c].meets_size);
+  return small.length ? [...big, OTHER + id] : big;
+}
+function bases(id) {
+  if (id.startsWith(OTHER)) {
+    const s = new Set(); NODES[id.slice(OTHER.length)].children.filter(c => !NODES[c].meets_size)
+      .forEach(c => baseOf[c].forEach(i => s.add(i))); return s;
+  }
+  return baseOf[id] || new Set();
+}
+function nodeName(id) {
+  if (id.startsWith(OTHER)) { const k = NODES[id.slice(OTHER.length)].children.filter(c => !NODES[c].meets_size).length;
+    return `Other (small or withheld clusters, ${k})`; }
+  return NODES[id].name;
+}
+
+// ---------- filters & aggregation
+const F = {role: -1, ind: -1, mod: -1, intent: -1, mode: -1, noAuto: false, noExpl: false, find: ""};
+let pass = new Uint8Array(N), nPass = N, AGG = {};
+function opt(sel, items, label) { sel.innerHTML = `<option value="-1">All</option>` + items.map((x, i) => `<option value="${i}">${esc(label(x))}</option>`).join(""); }
+opt($("#fRole"), D.dict.roles, r => ROLE_LABEL[r]);
+opt($("#fInd"), D.dict.industries, IND_LABEL);
+opt($("#fMod"), D.dict.models, x => x);
+opt($("#fIntent"), D.dict.intents, x => INTENT_LABEL[x]);
+opt($("#fMode"), D.dict.modes, x => MODE_LABEL[x]);
+function recompute() {
+  nPass = 0; AGG = {};
+  const aggOf = id => (AGG[id] ??= {n: 0, b: 0, s: 0, u: new Set()});
+  for (let i = 0; i < N; i++) {
+    const ok = (F.role < 0 || C.role[i] === F.role) && (F.ind < 0 || C.ind[i] === F.ind) && (F.mod < 0 || C.mod[i] === F.mod)
+      && (F.intent < 0 || C.intent[i] === F.intent) && (F.mode < 0 || C.mode[i] === F.mode)
+      && !(F.noAuto && has(i, "automated_or_templated")) && !(F.noExpl && has(i, "explicit_content"));
+    pass[i] = ok ? 1 : 0; if (!ok) continue; nPass++;
+    for (const a of ancestors[C.l0[i]]) { const g = aggOf(a); g.n++; if (C.role[i] === 0) g.b++; else if (C.role[i] === 1) g.s++; g.u.add(C.user[i]); }
+  }
+  for (const id in NODES) { const p = NODES[id]; if (!p.children?.length) continue;
+    const small = p.children.filter(c => !NODES[c].meets_size); if (!small.length) continue;
+    const g = AGG[OTHER + id] = {n: 0, b: 0, s: 0, u: new Set()};
+    small.forEach(c => { const a = AGG[c]; if (a) { g.n += a.n; g.b += a.b; g.s += a.s; a.u.forEach(u => g.u.add(u)); } }); }
+  $("#count").textContent = nPass === N ? `${fmt(N)} conversations` : `Showing ${fmt(nPass)} of ${fmt(N)} conversations`;
+}
+const agg = id => AGG[id] || {n: 0, b: 0, s: 0, u: new Set()};
+
+// ---------- tree
+const open = new Set(["root"]); let sel = null;
+function sortedKids(id) { return kids(id).filter(c => agg(c).n > 0).sort((a, b) => (a.startsWith(OTHER) - b.startsWith(OTHER)) || agg(b).n - agg(a).n); }
+function mixBar(g) {
+  if (!g.n) return "";
+  const b = g.b / g.n, s = g.s / g.n;
+  return `<div class="mix" title=""><b style="width:${100*b}%;background:var(--buyer)"></b><b style="width:${100*s}%;background:var(--seller)"></b><b style="flex:1;background:var(--none)"></b></div>`;
+}
+function renderTree() {
+  const q = F.find.toLowerCase(); const rows = [];
+  const maxShare = Math.max(...sortedKids("root").map(c => agg(c).n / Math.max(nPass, 1)), 0.0001);
+  const matchSet = new Set();
+  if (q) Object.values(NODES).forEach(n => { if (n.name.toLowerCase().includes(q) || n.description.toLowerCase().includes(q)) { let c = n.id; while (c) { matchSet.add(c); c = NODES[c].parent; } } });
+  const walk = (id, depth) => {
+    for (const c of sortedKids(id)) {
+      if (q && !c.startsWith(OTHER) && !matchSet.has(c)) continue;
+      if (q && c.startsWith(OTHER)) continue;
+      const g = agg(c), hasKids = kids(c).length > 0, isOpen = open.has(c) || (q && matchSet.has(c) && hasKids);
+      const lvl = c.startsWith(OTHER) ? 0 : NODES[c].level, sh = g.n / Math.max(nPass, 1);
+      const flag = !c.startsWith(OTHER) && NODES[c].power_user ? ` <span class="flag" data-tip="One user accounts for more than half of these conversations">◆</span>` : "";
+      rows.push(`<div class="trow lv${lvl}${sel === c ? " sel" : ""}" data-id="${esc(c)}" style="padding-left:${10 + depth * 16}px"
+        data-tip="${esc(`<b>${esc(nodeName(c))}</b><br>${fmt(g.n)} conversations · ${fmt(g.u.size)} users<br>Buyer ${pct(g.b/g.n)} · Seller/marketer ${pct(g.s/g.n)}`)}">
+        <div class="tname"><span class="chev">${hasKids ? (isOpen ? "▼" : "▶") : ""}</span><span class="t${c.startsWith(OTHER) ? " muted" : ""}">${esc(nodeName(c))}</span>${flag}</div>
+        <div class="num">${fmt(g.n)}</div>
+        <div class="share"><span class="num">${pct(sh, sh < .1 ? 1 : 0)}</span><i style="width:${Math.max(2, 26 * sh / maxShare)}px"></i></div>
+        <div>${mixBar(g)}</div></div>`);
+      if (hasKids && isOpen) walk(c, depth + 1);
+    }
+  };
+  walk("root", 0);
+  $("#tree").innerHTML = `<div class="trow head"><div>Cluster</div><div class="num">Convs</div><div class="num">Share</div><div>Buyer · seller</div></div>` +
+    (rows.join("") || `<div class="detail muted">No clusters match.</div>`);
+}
+$("#tree").addEventListener("click", e => {
+  const r = e.target.closest(".trow[data-id]"); if (!r) return; const id = r.dataset.id;
+  if (e.target.closest(".chev") || sel === id) { open.has(id) ? open.delete(id) : open.add(id); }
+  else { open.add(id); }
+  select(id, false);
+});
+function select(id, reveal = true) {
+  sel = id;
+  if (reveal) { let c = id.startsWith(OTHER) ? id.slice(OTHER.length) : NODES[id].parent; while (c) { open.add(c); c = NODES[c]?.parent; } }
+  renderTree(); renderDetail();
+  if (reveal) document.querySelector(`.trow[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({block: "center"});
+}
+
+// ---------- detail
+let convPage = 1, convQ = "";
+function convIdx(id) { const B = bases(id), out = []; for (let i = 0; i < N; i++) if (pass[i] && B.has(C.l0[i])) out.push(i); return out; }
+function counts(idx, f) { const m = new Map(); idx.forEach(i => f(i).forEach(k => m.set(k, (m.get(k) || 0) + 1))); return [...m.entries()].sort((a, b) => b[1] - a[1]); }
+function hbars(list, total, label, max = 8) {
+  if (!list.length) return `<div class="muted">None</div>`;
+  const top = list.slice(0, max), m = top[0][1];
+  return top.map(([k, v]) => `<div class="hbar" data-tip="${esc(`<b>${esc(label(k))}</b><br>${fmt(v)} conversations (${pct(v/total,1)})`)}"><div class="lab">${esc(label(k))}</div>
+    <div class="track"><div class="fill" style="width:${100 * v / m}%"></div></div><div class="num">${pct(v/total)}</div></div>`).join("");
+}
+function flagBars(idx, n, flags) {
+  return flags.map(f => { const v = idx.filter(i => has(i, f)).length;
+    return `<div class="hbar" style="grid-template-columns:230px 1fr 44px" data-tip="${esc(`<b>${FLAG_LABEL[f]}</b><br>${fmt(v)} of ${fmt(n)} conversations`)}"><div class="lab">${FLAG_LABEL[f]}</div>
+      <div class="track"><div class="fill" style="width:${100 * v / n}%"></div></div><div class="num">${pct(v / n)}</div></div>`; }).join("");
+}
+function brandList(list, total) {
+  if (!list.length) return `<div class="muted">None named</div>`;
+  const m = list[0][1];
+  return list.slice(0, 10).map(([k, v]) => `<div class="hbar" data-tip="${esc(`<b>${esc(k)}</b><br>named in ${fmt(v)} conversations`)}"><div class="lab">${esc(k)}</div>
+    <div class="track"><div class="fill" style="width:${100 * v / m}%"></div></div><div class="num">${fmt(v)}</div></div>`).join("");
+}
+function renderDetail() {
+  const el = $("#detail");
+  if (!sel) { el.innerHTML = overview(); return; }
+  const id = sel, isOther = id.startsWith(OTHER), node = isOther ? null : NODES[id];
+  const idx = convIdx(id), n = idx.length, g = agg(id);
+  const crumbs = []; let c = isOther ? id.slice(OTHER.length) : node.parent;
+  while (c) { crumbs.unshift(`<a data-go="${esc(c)}">${esc(c === "root" ? "All" : NODES[c].name)}</a>`); c = NODES[c].parent; }
+  if (!n) { el.innerHTML = `<div class="crumbs">${crumbs.join(" › ")}</div><h2>${esc(nodeName(id))}</h2><p class="muted">No conversations match the current filters.</p>`; return; }
+  const users = counts(idx, i => [C.user[i]]);
+  const topU = users[0][1] / n, top3 = users.slice(0, 3).reduce((s, x) => s + x[1], 0) / n;
+  const turns = idx.reduce((s, i) => s + C.turns[i], 0) / n;
+  const roleN = [0, 0, 0]; idx.forEach(i => roleN[C.role[i]]++);
+  const withBA = idx.filter(i => C.ba[i].length).length;
+  const ch = isOther ? NODES[id.slice(OTHER.length)].children.filter(k => !NODES[k].meets_size) : sortedKids(id);
+  const notes = [];
+  if (topU > .5) notes.push(`<div class="note"><span class="ic">◆</span><div><b>One person's habit, not a trend.</b> A single user accounts for ${pct(topU)} of these conversations (top 3 users: ${pct(top3)}).</div></div>`);
+  if (isOther) notes.push(`<div class="note"><span class="ic">i</span><div>These clusters are below the reporting threshold (≥${D.meta.min_users} users and ≥${D.meta.min_convs} conversations) or were withheld by the privacy audit, so their names are not shown.</div></div>`);
+  if (node && node.privacy != null && node.privacy < 3) notes.push(`<div class="note"><span class="ic">i</span><div>Name and description hidden by the privacy audit.</div></div>`);
+  const roleSeg = [["buyer", roleN[0]], ["seller_marketer", roleN[1]], ["none", roleN[2]]];
+  const colorOf = {buyer: "var(--buyer)", seller_marketer: "var(--seller)", none: "var(--none)"};
+  el.innerHTML = `
+    <div class="crumbs">${crumbs.join(" › ")}</div>
+    <div class="lvl">${isOther ? "Grouped small clusters" : LEVEL_LABEL(node.level)}${node && node.children?.length ? ` · ${node.children.length} sub-clusters` : ""}</div>
+    <h2>${esc(nodeName(id))}</h2>
+    ${node?.description ? `<div class="desc">${esc(node.description)}</div>` : ""}
+    ${notes.join("")}
+    <div class="kpis">
+      <div class="kpi"><div class="v">${fmt(n)}</div><div class="k">Conversations</div></div>
+      <div class="kpi"><div class="v">${pct(n / nPass, n / nPass < .1 ? 1 : 0)}</div><div class="k">Share of ${nPass === N ? "all" : "filtered"} conversations</div></div>
+      <div class="kpi"><div class="v">${fmt(users.length)}</div><div class="k">Unique users</div></div>
+      <div class="kpi"><div class="v">${pct(topU)}</div><div class="k">From the top user</div></div>
+      <div class="kpi"><div class="v">${turns.toFixed(1)}</div><div class="k">Mean turns</div></div>
+    </div>
+    <h3>Commercial role</h3>
+    <div class="stack">${roleSeg.filter(([, v]) => v).map(([k, v]) => `<div style="width:${100*v/n}%;background:${colorOf[k]}" data-tip="${esc(`<b>${ROLE_LABEL[k]}</b><br>${fmt(v)} conversations (${pct(v/n,1)})`)}"></div>`).join("")}</div>
+    <div class="legend">${roleSeg.map(([k, v]) => `<span><i style="background:${colorOf[k]}"></i>${ROLE_LABEL[k]} <b>${pct(v/n)}</b></span>`).join("")}</div>
+    <div class="cols">
+      <div><h3>User intent</h3>${hbars(counts(idx, i => [C.intent[i]]), n, k => INTENT_LABEL[D.dict.intents[k]], 9)}</div>
+      <div><h3>Interaction mode</h3>${hbars(counts(idx, i => [C.mode[i]]), n, k => MODE_LABEL[D.dict.modes[k]])}</div>
+    </div>
+    <div class="cols">
+      <div><h3>Top topics</h3>${hbars(counts(idx, i => [C.topic[i].toLowerCase()]), n, k => k, 6)}</div>
+      <div><h3>Product categories</h3>${hbars(counts(idx, i => C.pcat[i] ? [C.pcat[i].toLowerCase()] : []), n, k => k, 6)}</div>
+    </div>
+    <div class="cols">
+      <div><h3>Industry</h3>${hbars(counts(idx, i => [C.ind[i]]), n, k => IND_LABEL(D.dict.industries[k]))}</div>
+      <div><h3>Chat model</h3>${hbars(counts(idx, i => [C.mod[i]]), n, k => D.dict.models[k])}</div>
+    </div>
+    <h3>Signals <span class="muted">· share of conversations</span></h3>
+    <div class="cols"><div>${flagBars(idx, n, D.dict.flags.slice(0, 3))}</div><div>${flagBars(idx, n, D.dict.flags.slice(3))}</div></div>
+    <div class="cols">
+      <div><h3>Brands named by the assistant <span class="muted">· in ${pct(withBA / n)} of conversations</span></h3>${brandList(counts(idx, i => [...new Set(C.ba[i])]), n)}</div>
+      <div><h3>Brands the assistant recommends <span class="muted">· in ${pct(idx.filter(i => C.br[i].length).length / n)}</span></h3>${brandList(counts(idx, i => [...new Set(C.br[i])]), n)}</div>
+    </div>
+    <h3>Brands named by the user</h3><div style="max-width:50%">${brandList(counts(idx, i => [...new Set(C.bu[i])]), n)}</div>
+    ${ch.length ? `<h3>${isOther ? "Small clusters" : "Sub-clusters"} <span class="muted">· click to drill down</span></h3>
+      <table><thead><tr><th>Name</th><th class="n">Convs</th><th class="n">% of this</th><th class="n">Users</th><th style="width:110px">Buyer · seller</th></tr></thead><tbody>
+      ${ch.map(k => { const a = agg(k); if (!a.n) return "";
+        return `<tr class="click" data-go="${esc(k)}"><td>${isOther ? `<span class="muted">Small cluster (${a.u.size} users)</span>` : esc(nodeName(k))}${!k.startsWith(OTHER) && NODES[k].power_user ? ` <span class="flag">◆</span>` : ""}</td>
+        <td class="n">${fmt(a.n)}</td><td class="n">${pct(a.n / n)}</td><td class="n">${fmt(a.u.size)}</td><td>${mixBar(a)}</td></tr>`; }).join("")}
+      </tbody></table>` : ""}
+    <h3>Conversations <span class="muted">· model-written summaries of what the user asked (no raw transcripts)</span></h3>
+    <div class="row"><input type="search" id="cq" placeholder="Search summaries, tasks, brands…" value="${esc(convQ)}"><span class="sub" id="cn"></span></div>
+    <div class="convs" id="convs"></div>`;
+  renderConvs(idx);
+}
+function renderConvs(idx) {
+  const q = convQ.toLowerCase();
+  const list = q ? idx.filter(i => [C.req[i], C.task[i], C.goal[i], C.topic[i], C.pcat[i], ...C.bu[i], ...C.ba[i]].join(" ").toLowerCase().includes(q)) : idx;
+  const shown = list.slice(0, convPage * 25);
+  $("#cn").textContent = `${fmt(list.length)} conversation${list.length === 1 ? "" : "s"}`;
+  $("#convs").innerHTML = shown.map(i => {
+    const role = D.dict.roles[C.role[i]];
+    const brands = [...new Set([...C.bu[i], ...C.ba[i]])];
+    const fl = D.dict.flags.filter(f => has(i, f)).map(f => `<span class="chip">${FLAG_LABEL[f]}</span>`).join("");
+    return `<div class="conv"><div class="r">${esc(C.req[i].replace(/^./, s => s.toUpperCase()))}</div>
+      <div class="sub" style="margin-bottom:5px">Goal: ${esc(C.goal[i])} · Topic: ${esc(C.topic[i])}${C.pcat[i] ? ` · Product: ${esc(C.pcat[i])}` : ""}</div>
+      <div class="chips"><span class="chip ${role}">${ROLE_LABEL[role]}</span><span class="chip">${esc(INTENT_LABEL[D.dict.intents[C.intent[i]]])}</span>
+      <span class="chip">${esc(MODE_LABEL[D.dict.modes[C.mode[i]]])}</span><span class="chip">${esc(IND_LABEL(D.dict.industries[C.ind[i]]))}</span>
+      <span class="chip">${esc(D.dict.models[C.mod[i]])}</span><span class="chip">${C.turns[i]} turn${C.turns[i] > 1 ? "s" : ""}</span>
+      <span class="chip">Task: ${esc(C.task[i])}</span>
+      ${brands.length ? `<span class="chip">Brands: ${esc(brands.slice(0, 6).join(", "))}${brands.length > 6 ? "…" : ""}</span>` : ""}
+      ${C.br[i].length ? `<span class="chip">Recommends: ${esc(C.br[i].slice(0, 4).join(", "))}</span>` : ""}${fl}
+      <span class="chip id" title="WildChat conversation id">#${esc(C.id[i])}</span></div></div>`;
+  }).join("") + (list.length > shown.length ? `<button class="lnk more" id="moreConvs">Show 25 more (${fmt(list.length - shown.length)} left)</button>` : "");
+}
+$("#detail").addEventListener("click", e => {
+  const go = e.target.closest("[data-go]"); if (go) { const id = go.dataset.go; convPage = 1; convQ = ""; if (id === "root") { sel = null; renderTree(); renderDetail(); } else select(id); return; }
+  if (e.target.id === "moreConvs") { convPage++; renderConvs(convIdx(sel)); }
+});
+$("#detail").addEventListener("input", e => { if (e.target.id === "cq") { convQ = e.target.value; convPage = 1; renderConvs(convIdx(sel)); } });
+
+function overview() {
+  const tops = sortedKids("root");
+  return `<div class="lvl">Overview</div><h2>${fmt(nPass)} US conversations in ${tops.length} top-level clusters</h2>
+  <div class="desc">Each conversation was summarized by an LLM (no names or brands), the summaries were embedded and clustered with k-means into ${D.meta.levels[0]} base clusters, and an LLM grouped those into a ${D.meta.levels.length}-level hierarchy (${D.meta.levels.join(" → ")}). Click any cluster on the left to drill down to its sub-clusters and the conversations inside.</div>
+  <h3>Top-level clusters by share of conversations</h3>
+  ${tops.map(k => { const a = agg(k); return `<div class="hbar" style="grid-template-columns:260px 1fr 52px;cursor:pointer" data-go="${esc(k)}" data-tip="${esc(`<b>${esc(nodeName(k))}</b><br>${fmt(a.n)} conversations · buyer ${pct(a.b/a.n)} · seller/marketer ${pct(a.s/a.n)}`)}">
+    <div class="lab">${esc(nodeName(k))}</div><div class="track"><div class="fill" style="width:${100*a.n/agg(tops[0]).n}%"></div></div><div class="num">${pct(a.n/nPass)}</div></div>`; }).join("")}`;
+}
+
+// ---------- map
+function rampColor(stops, t) {
+  t = Math.max(0, Math.min(1, t)); const x = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(x)), f = x - i;
+  const h = s => [1, 3, 5].map(j => parseInt(s.slice(j, j + 2), 16)); const a = h(stops[i]), b = h(stops[i + 1]);
+  return "rgb(" + a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(",") + ")";
+}
+const RAMP = {b: ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"],
+              s: ["#fde3d3", "#fbc4a5", "#f8a173", "#f47230", "#d35a1d", "#a84412", "#7a300b"]};
+const DARK = matchMedia("(prefers-color-scheme: dark)");
+const ramp = mode => DARK.matches ? RAMP[mode].slice().reverse() : RAMP[mode]; // magnitude = more contrast with the surface
+DARK.addEventListener("change", () => current === "map" && renderMap());
+function renderMap() {
+  const W = 1100, H = 620, pad = 40, mode = $("#mapColor").value;
+  const pts = D.l0.map((id, i) => ({id, i, g: agg(id), x: pad + D.xy[i][0] * (W - 2 * pad), y: pad + D.xy[i][1] * (H - 2 * pad)})).filter(p => p.g.n);
+  const vals = pts.map(p => (mode === "b" ? p.g.b : p.g.s) / p.g.n), vmax = Math.max(0.05, ...vals);
+  const nmax = Math.max(...pts.map(p => p.g.n), 1);
+  pts.sort((a, b) => b.g.n - a.g.n);
+  const R = pts.length > 100 ? 13 : 22, rad = p => 2.5 + R * Math.sqrt(p.g.n / nmax);
+  // label the largest clusters, skipping any label that would overlap one already placed
+  const placed = [], labels = [];
+  for (const p of pts) {
+    if (labels.length >= 12) break;
+    const txt = nodeName(p.id).slice(0, 42), w = txt.length * 6.2, h = 14;
+    const x = Math.min(W - w / 2 - 4, Math.max(w / 2 + 4, p.x)), y = Math.max(14, p.y - 4 - rad(p));
+    const box = [x - w / 2, y - h, x + w / 2, y + 2];
+    if (placed.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) continue;
+    placed.push(box); labels.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle">${esc(txt)}</text>`);
+  }
+  const circles = pts.map((p, k) => { const fr = (mode === "b" ? p.g.b : p.g.s) / p.g.n;
+    const r = rad(p); const par = NODES[p.id].parent;
+    return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${rampColor(ramp(mode), fr / vmax)}" data-go="${esc(p.id)}"
+      data-tip="${esc(`<b>${esc(nodeName(p.id))}</b><br>${par && par !== "root" ? `in ${esc(NODES[par].name)}<br>` : ""}${fmt(p.g.n)} conversations · ${fmt(p.g.u.size)} users<br>Buyer ${pct(p.g.b/p.g.n)} · Seller/marketer ${pct(p.g.s/p.g.n)}`)}"/>`; }).join("");
+  $("#map").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of base clusters">${circles}${labels.join("")}</svg>`;
+  $("#mapLegend").innerHTML = `0%<span class="grad" style="background:linear-gradient(90deg,${ramp(mode).join(",")})"></span>${pct(vmax)} ${mode === "b" ? "buyer" : "seller / marketer"} · dot area ∝ conversations`;
+  $("#mapNote").textContent = `Each dot is one base cluster (${pts.length} shown), placed by ${D.meta.map_method} on its centroid embedding, so nearby dots have similar requests. Click a dot to open it. Labels on the largest clusters where they fit.`;
+}
+$("#mapColor").addEventListener("change", renderMap);
+$("#map").addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { showView("explore"); select(g.dataset.go); } });
+
+// ---------- commercial landscape
+function renderCommerce() {
+  const base = D.l0.map(id => ({id, g: agg(id)})).filter(p => p.g.n && NODES[p.id].meets_size);
+  const tops = sortedKids("root").filter(k => !k.startsWith(OTHER));
+  const panel = (title, key, color, sub) => {
+    const rows = base.slice().sort((a, b) => b.g[key] - a.g[key]).filter(p => p.g[key] > 0).slice(0, 20);
+    const m = rows[0]?.g[key] || 1;
+    return `<div class="panel"><h3 style="margin-top:0">${title}</h3><div class="sub" style="margin-bottom:8px">${sub}</div>
+      <table><thead><tr><th>Base cluster</th><th class="n">${key === "b" ? "Buyer" : "Seller"} convs</th><th style="width:28%"></th><th class="n">% of cluster</th></tr></thead><tbody>
+      ${rows.map(p => `<tr class="click" data-go="${esc(p.id)}"><td>${esc(nodeName(p.id))}<div class="muted" style="font-size:11.5px">${esc(NODES[NODES[p.id].parent]?.name ?? "")}</div></td>
+        <td class="n">${fmt(p.g[key])}</td><td><div style="height:10px;width:${100 * p.g[key] / m}%;background:${color};border-radius:0 4px 4px 0"></div></td><td class="n">${pct(p.g[key] / p.g.n)}</td></tr>`).join("") || `<tr><td class="muted">None</td></tr>`}
+      </tbody></table></div>`;
+  };
+  $("#commerce").innerHTML = `
+    <div class="panel" style="padding:14px 16px;margin-bottom:16px"><h3 style="margin-top:0">Commercial mix of each top-level cluster</h3>
+      ${tops.map(k => { const a = agg(k); return `<div class="hbar" style="grid-template-columns:300px 1fr 120px;cursor:pointer" data-go="${esc(k)}" data-tip="${esc(`<b>${esc(nodeName(k))}</b><br>Buyer ${pct(a.b/a.n,1)} · Seller/marketer ${pct(a.s/a.n,1)} · Neither ${pct(1-(a.b+a.s)/a.n,1)}`)}">
+        <div class="lab">${esc(nodeName(k))}</div><div class="stack" style="height:12px"><div style="width:${100*a.b/a.n}%;background:var(--buyer)"></div><div style="width:${100*a.s/a.n}%;background:var(--seller)"></div><div style="flex:1;background:var(--none)"></div></div>
+        <div class="num">${pct(a.b/a.n)} · ${pct(a.s/a.n)}</div></div>`; }).join("")}
+      <div class="legend"><span><i style="background:var(--buyer)"></i>Buyer</span><span><i style="background:var(--seller)"></i>Seller / marketer</span><span><i style="background:var(--none)"></i>Neither</span></div></div>
+    <div class="land">${panel("Where buyers show up", "b", "var(--buyer)", "Base clusters ranked by number of buyer conversations (choosing, comparing or dealing with something to buy).")}
+      ${panel("Where sellers and marketers show up", "s", "var(--seller)", "Base clusters ranked by number of seller / marketer conversations (listings, ads, SEO, marketing copy).")}</div>`;
+}
+$("#commerce").addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { showView("explore"); select(g.dataset.go); } });
+
+// ---------- about
+function renderAbout() {
+  const m = D.meta;
+  $("#about").innerHTML = `<h2 style="margin-top:0">Method</h2><ol>
+    <li><b>Data:</b> ${fmt(m.n_convs)} US conversations from ${fmt(m.n_users)} users in the cleaned WildChat-4.8M analysis set (English, de-duplicated, at most 20 conversations per user)${m.run === "pilot" ? " — <b>pilot sample of 200</b>" : ""}.</li>
+    <li><b>Facets</b> (${esc(m.facet_model)}): for each conversation, the first 5 user turns and replies were summarized into a request with no names or brands, plus task, intent (goal and category), topic, product category, industry, commercial role, interaction mode, flags (templated prompt, explicit content, user dissatisfied), six assistant-behaviour flags, and the brands each side named or the assistant recommended.</li>
+    <li><b>Embeddings</b> (${esc(m.embed_model)}) of the request summaries, clustered with k-means (k = ${m.levels[0]}, seed 42). Silhouette (cosine) at 0.5×/1×/2× k: ${esc(JSON.stringify(m.silhouette))}.</li>
+    <li><b>Naming and hierarchy</b> (${esc(m.cluster_model)}): each base cluster named from 50 member and 50 contrastive nearby summaries; then parents proposed per neighbourhood, deduplicated, each child assigned with shuffled options, and parents renamed from their actual children (${m.levels.join(" → ")}).</li>
+    <li><b>Privacy:</b> clusters with fewer than ${m.min_users} users or ${m.min_convs} conversations are grouped as "Other (small clusters)"; names rated below 3/5 by a privacy audit are hidden. Only summaries are shown, never transcripts.</li></ol>
+    <h2>Caveats</h2><ul>
+    <li>WildChat leans toward power users, fiction/role-play and bot or API traffic: this describes US WildChat users, not typical ChatGPT users.</li>
+    <li>"US" comes from the IP address; VPN users may be misplaced.</li>
+    <li>Cluster names and facets are model-written and checked only by the validation in <code>validation.md</code>.</li>
+    <li>k and level sizes are our choices (Clio does not publish its own). ◆ marks clusters where one user is over half the conversations: one person's habit, not a trend.</li></ul>
+    <p class="sub">Generated ${esc(m.generated)}.</p>`;
+}
+
+// ---------- shell
+function showView(v) { document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); refresh(v); }
+let current = "explore";
+function refresh(v = current) { current = v; if (v === "explore") { renderTree(); renderDetail(); } if (v === "map") renderMap(); if (v === "commerce") renderCommerce(); if (v === "about") renderAbout(); }
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showView(b.dataset.v); });
+const onFilter = () => { F.role = +$("#fRole").value; F.ind = +$("#fInd").value; F.mod = +$("#fMod").value;
+  F.intent = +$("#fIntent").value; F.mode = +$("#fMode").value; F.noAuto = $("#fNoAuto").checked; F.noExpl = $("#fNoExpl").checked;
+  recompute(); convPage = 1; refresh(); };
+["#fRole", "#fInd", "#fMod", "#fIntent", "#fMode", "#fNoAuto", "#fNoExpl"].forEach(s => $(s).addEventListener("change", onFilter));
+$("#fFind").addEventListener("input", e => { F.find = e.target.value; if (current !== "explore") showView("explore"); else renderTree(); });
+$("#reset").addEventListener("click", () => { ["#fRole", "#fInd", "#fMod", "#fIntent", "#fMode"].forEach(s => $(s).value = "-1");
+  $("#fNoAuto").checked = $("#fNoExpl").checked = false; $("#fFind").value = ""; F.find = ""; onFilter(); });
+const tip = $("#tip");
+document.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.display = "none"; return; } tip.innerHTML = t.dataset.tip; tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; });
+$("#sub").textContent = `${fmt(D.meta.n_convs)} conversations · ${fmt(D.meta.n_users)} users · ${D.meta.levels.join(" → ")} clusters · summaries by ${D.meta.facet_model}, embeddings ${D.meta.embed_model.split("/").pop()}${D.meta.run === "pilot" ? " · PILOT (200 conversations)" : ""}`;
+recompute(); refresh("explore");
+</script>
+</body>
+</html>

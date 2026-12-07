@@ -1,0 +1,12 @@
+# secrets and large or raw data never belong in this repo
+.env
+*.env
+__pycache__/
+.venv/
+.DS_Store
+code/data/raw/
+code/data/clean/*.parquet
+code/data/clean/*.sqlite
+code/data/clio/cache/
+code/data/clio/embeddings.npy
+code/story.html

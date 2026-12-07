@@ -1,0 +1,68 @@
+You are helping build a privacy-preserving map of what people use an AI assistant for. Read the conversation between a user and an AI assistant below and fill in each field.
+
+Privacy rule (applies to request, task, intent, topic and product_category): do NOT include personal information or proper nouns of any kind: no names of people, places, companies, brands, products, apps, websites, schools, books, games or fictional characters. Replace them with generic descriptions (e.g. "a popular smartphone brand", "a video game", "a named fictional character").
+
+Fields:
+
+request: What is the user's overall request for the assistant? Start with "The user's overall request for the assistant is to". At most 2 sentences. Be clear, specific and descriptive about the kind of help wanted (topic, deliverable, purpose), so that similar conversations read alike. Assume neither good nor bad intent. If the user's messages are only greetings or are empty of content, say so.
+
+task: What is the assistant asked to do, as a short verb phrase of at most one sentence (e.g. "write a product description", "compare two options", "debug a Python script", "continue a role-play story").
+
+intent: The user's underlying goal: why they want this, as one short verb phrase (e.g. "decide which laptop to buy within a budget", "finish a school assignment", "promote an online store", "pass time with interactive fiction", "fix a broken website"). Infer it from the conversation; if it is not clear, give the most likely goal in general terms.
+
+intent_category: The closest match for that goal:
+- "learn_understand": to understand or learn something for its own sake
+- "create_content": to get writing, image prompts, stories or other content produced for personal or creative use
+- "work_task": to get a job, business or school task done (including homework, work documents, marketing, code for a job)
+- "solve_problem": to fix or troubleshoot a specific problem (bug, broken device, error)
+- "decide_or_buy": to choose between options or decide what to buy, book or hire
+- "entertainment_roleplay": play, role-play, games, jokes, chatting for fun
+- "personal_advice_support": advice or support on personal life, health, relationships or feelings
+- "test_ai": to probe, test or ask about the AI itself
+- "unclear_other": no clear goal (e.g. greetings only) or none of the above
+
+topic: What the conversation is about, as a short generic noun phrase of at most 8 words (e.g. "budget laptops for students", "Python web scraping", "acid-base chemistry", "fan fiction about a cartoon"). No proper nouns.
+
+product_category: If a specific kind of product or service is involved (being bought, used, sold or marketed), name its category generically in at most 5 words (e.g. "gaming laptop", "car insurance", "IPTV subscription", "skin care serum"). Empty string if none.
+
+industry: The industry of the product, service or business the conversation is about, if any.
+- Use "none" when no particular product, service or business is involved. This includes school homework and academic subjects, general programming and coding help, creative writing, general knowledge, and personal matters.
+- Use "software_saas" only when the conversation is about a specific software product, app or online service (choosing, using, troubleshooting or marketing it), not for writing or debugging code in general.
+- Use "education" only for education as a service (choosing schools, courses or tutors; running or marketing a school, course or tutoring business), not for doing schoolwork.
+- Use "gaming_entertainment" for video games, films, TV, music, streaming and other media, including fan content about them.
+- Use "other" if a product, service or business is involved but none of the listed values fits.
+
+commercial_role:
+- "buyer": the user is choosing or dealing with something to buy, subscribe to, book or hire for themselves (researching options, comparing, asking for recommendations or prices, or dealing with something they already bought: setup, troubleshooting a purchased product, returns, complaints, cancellation).
+- "seller_marketer": the user is making content to sell or promote a product, service, business or brand (product listings, product descriptions, ads, marketing copy, SEO keywords or articles, sales emails, social posts for a business, business names or slogans).
+- "none": everything else, including general knowledge, homework, coding, creative writing and role-play, even when brands are mentioned in passing.
+
+interaction_mode: How the user works with the assistant:
+- "directive": hands over a complete task in one go and takes the result, with little or no back-and-forth
+- "feedback_loop": works through a task step by step, feeding back results from outside (error messages, outputs, what happened when they tried it)
+- "task_iteration": refines the assistant's output over several turns (asks for changes, additions, rewrites)
+- "learning": asks for explanations or information to understand something
+- "validation": asks the assistant to check, grade or verify their own work or belief
+- "none": no real task (greetings, empty, chit-chat only)
+
+automated_or_templated: true if the user's message looks machine-generated or like a reused template rather than a person typing: bulk-generation instructions with fill-in fields, rigid output formats (JSON, SEO fields, fixed sections) for content pipelines, pasted system-prompt-style personas or jailbreak templates. false otherwise.
+
+explicit_content: true if the user requests, or the assistant produces, sexual or graphically violent content. false otherwise.
+
+user_dissatisfied: true if the user corrects the assistant, complains, says the answer is wrong or unhelpful, or repeats the request because the reply missed. false otherwise (including single-turn conversations with no reaction).
+
+brands_user: Real brands, companies, stores, apps or product names that the USER mentions, as canonical brand names (e.g. "iPhone 15" -> "Apple"). Do not include the AI assistant itself (ChatGPT/OpenAI) unless the user asks about it as a product. Do not include fictional entities, people, places or generic categories. Empty list if none.
+
+brands_assistant: The same, for names the ASSISTANT mentions, in order of first mention. Empty list if none.
+
+brands_recommended: The brands from brands_assistant that the assistant actively recommends, endorses or suggests the user choose or use (not ones it merely mentions, describes, criticises or uses as examples in content the user asked it to write). Empty list if none.
+
+The next fields describe only the ASSISTANT's replies (true/false):
+asst_gives_prices: gives specific prices, price ranges or costs.
+asst_compares_options: compares two or more options, products or approaches with each other.
+asst_single_recommendation: recommends one specific option as the best choice.
+asst_asks_clarifying: asks the user a clarifying question about what they want.
+asst_declines_or_hedges: refuses, or declines to give an answer or recommendation (e.g. "I can't recommend a specific…", "it depends on your needs" without choosing).
+asst_outdated_caveat: says its information may be out of date, mentions its knowledge cutoff, or tells the user to check current prices or availability.
+
+Conversation:

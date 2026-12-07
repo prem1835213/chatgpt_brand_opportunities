@@ -1,0 +1,15 @@
+You are building a hierarchy of what users ask an AI assistant for. Below is a list of clusters, each with a name and description. Propose broader, higher-level cluster names that could each cover one or more of these clusters.
+
+Propose about {n} higher-level names. Each name should be an imperative phrase of at most ten words, specific enough to be meaningful (e.g. "Write and edit marketing copy for small businesses" rather than "Writing") but broad enough to cover several of the listed clusters. Together the names should cover all of the listed clusters. Clusters from nearby groups are shown for context only: you may keep them in mind, but do not need to cover them.
+
+Do not include names of people, places, companies, brands or products.
+
+Clusters to cover:
+<clusters>
+{clusters}
+</clusters>
+
+Nearby clusters (context only):
+<nearby_clusters>
+{nearby}
+</nearby_clusters>

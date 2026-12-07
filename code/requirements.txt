@@ -1,0 +1,10 @@
+# Python 3.11
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+scikit-learn==1.9.1
+scipy==1.17.1
+onnxruntime==1.23.2      # embeddings (all-mpnet-base-v2 as ONNX)
+tokenizers==0.23.3
+huggingface_hub==2.6.0   # dataset shards and the embedding model
+tqdm

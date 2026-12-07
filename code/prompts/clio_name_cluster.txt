@@ -1,0 +1,17 @@
+You are summarizing a group of related statements, each describing what a user asked an AI assistant for, into a short, precise and accurate name and description. The name and description should capture what the statements have in common and what distinguishes them from the contrastive statements from nearby groups shown at the end.
+
+description: Two sentences in the past tense that summarize the group clearly and precisely. Be specific about what sets this group apart from the contrastive statements.
+
+name: A short imperative phrase of at most ten words, with no trailing punctuation. It should be specific but reflect most of the statements rather than just one or two, and it should distinguish this group from the contrastive statements. For example, "Write product listings for handmade jewelry shops", "Compare budget laptops for students" or "Debug Python web scraping scripts" are better and more useful than general labels like "Write content", "Shopping help" or "Help with code". Be as descriptive as possible and assume neither good nor bad faith; do not shy away from naming sensitive topics plainly.
+
+Privacy: do not include any names of people, places, companies, brands or products, or any other detail that could identify a person, in either field.
+
+Statements in the group:
+<statements>
+{members}
+</statements>
+
+Contrastive statements from nearby groups (NOT in this group):
+<contrastive_statements>
+{contrast}
+</contrastive_statements>

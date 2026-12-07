@@ -1,0 +1,13 @@
+You are organizing clusters of AI assistant conversations into a hierarchy. Pick the single higher-level cluster that best fits the specific cluster below. Choose the one whose scope most naturally contains it; if several could fit, choose the most specific good fit.
+
+Specific cluster:
+<cluster>
+{child}
+</cluster>
+
+Higher-level clusters to choose from:
+<options>
+{options}
+</options>
+
+Answer with the exact name of one option.

@@ -1,0 +1,31 @@
+{"ts": "2026-12-05T18:47:59", "stage": "facets", "model": "gemini-3.8-flash", "calls": 2, "tokens_in": 1809, "tokens_out": 205, "usd": 0.0021, "minutes": 1.0}
+{"ts": "2026-12-05T19:02:49", "stage": "facets", "model": "gemini-3.8-flash", "calls": 189, "tokens_in": 228715, "tokens_out": 18499, "usd": 0.2409, "minutes": 1.6}
+{"ts": "2026-12-05T19:04:57", "stage": "facets", "model": "gemini-3.8-flash", "calls": 200, "tokens_in": 268597, "tokens_out": 19354, "usd": 0.274, "minutes": 1.7}
+{"ts": "2026-12-05T19:05:38", "stage": "name_l0", "model": "gemini-3.8-flash", "calls": 20, "tokens_in": 46179, "tokens_out": 1597, "usd": 0.0406, "minutes": 0.2}
+{"ts": "2026-12-05T19:05:43", "stage": "propose_l1", "model": "gemini-3.8-flash", "calls": 1, "tokens_in": 1534, "tokens_out": 80, "usd": 0.0015, "minutes": 0.0}
+{"ts": "2026-12-05T19:05:46", "stage": "dedupe_l1", "model": "gemini-3.8-flash", "calls": 1, "tokens_in": 218, "tokens_out": 242, "usd": 0.0011, "minutes": 0.1}
+{"ts": "2026-12-05T19:05:57", "stage": "assign_l1", "model": "gemini-3.8-flash", "calls": 20, "tokens_in": 6916, "tokens_out": 484, "usd": 0.007, "minutes": 0.2}
+{"ts": "2026-12-05T19:06:01", "stage": "rename_l1", "model": "gemini-3.8-flash", "calls": 5, "tokens_in": 2150, "tokens_out": 327, "usd": 0.0028, "minutes": 0.1}
+{"ts": "2026-12-05T19:06:16", "stage": "privacy", "model": "gemini-3.8-flash", "calls": 25, "tokens_in": 6198, "tokens_out": 1192, "usd": 0.0091, "minutes": 0.2}
+{"ts": "2026-12-05T19:26:00", "stage": "facets", "model": "gemini-3.8-flash", "calls": 200, "tokens_in": 458797, "tokens_cached": 9714, "tokens_out": 55263, "usd": 0.5448, "minutes": 1.7}
+{"ts": "2026-12-05T19:29:46", "stage": "facets", "model": "gemini-3.8-flash", "calls": 200, "tokens_in": 458797, "tokens_cached": 330800, "tokens_out": 55076, "usd": 0.3273, "minutes": 1.7}
+{"ts": "2026-12-05T19:30:26", "stage": "name_l0", "model": "gemini-3.8-flash", "calls": 20, "tokens_in": 45722, "tokens_cached": 0, "tokens_out": 1544, "usd": 0.0401, "minutes": 0.2}
+{"ts": "2026-12-05T19:30:32", "stage": "propose_l1", "model": "gemini-3.8-flash", "calls": 1, "tokens_in": 1481, "tokens_cached": 0, "tokens_out": 86, "usd": 0.0014, "minutes": 0.0}
+{"ts": "2026-12-05T19:30:35", "stage": "dedupe_l1", "model": "gemini-3.8-flash", "calls": 1, "tokens_in": 223, "tokens_cached": 0, "tokens_out": 241, "usd": 0.0011, "minutes": 0.0}
+{"ts": "2026-12-05T19:30:46", "stage": "assign_l1", "model": "gemini-3.8-flash", "calls": 20, "tokens_in": 6063, "tokens_cached": 0, "tokens_out": 1325, "usd": 0.0095, "minutes": 0.2}
+{"ts": "2026-12-05T19:30:50", "stage": "rename_l1", "model": "gemini-3.8-flash", "calls": 5, "tokens_in": 2100, "tokens_cached": 0, "tokens_out": 337, "usd": 0.0028, "minutes": 0.1}
+{"ts": "2026-12-05T19:31:18", "stage": "privacy", "model": "gemini-3.8-flash", "calls": 23, "tokens_in": 5690, "tokens_cached": 0, "tokens_out": 1104, "usd": 0.0084, "minutes": 0.4}
+{"ts": "2026-12-05T19:56:00", "stage": "facets (main, part 1, reconstructed from cache)", "model": "gemini-3.8-flash", "calls": 9005, "tokens_in": 21676538, "tokens_cached": 14894270, "tokens_out": 2489435, "usd": 15.5392, "minutes": null}
+{"ts": "2026-12-05T20:18:36", "stage": "facets (batch)", "model": "gemini-3.8-flash", "calls": 0, "tokens_in": 0, "tokens_cached": 0, "tokens_out": 0, "usd": 0.0, "minutes": 2.1}
+{"ts": "2026-12-05T21:04:45", "stage": "facets (batch)", "model": "gemini-3.8-flash", "calls": 15169, "tokens_in": 34370864, "tokens_cached": 25089526, "tokens_out": 4176491, "usd": 12.2523, "minutes": 45.2}
+{"ts": "2026-12-05T21:30:31", "stage": "name_l0 (batch)", "model": "gemini-3.8-flash", "calls": 487, "tokens_in": 1563194, "tokens_cached": 0, "tokens_out": 40638, "usd": 0.6624, "minutes": 3.2}
+{"ts": "2026-12-05T21:33:58", "stage": "name_l0 (batch)", "model": "gemini-3.8-flash", "calls": 1, "tokens_in": 2486, "tokens_cached": 0, "tokens_out": 0, "usd": 0.0009, "minutes": 2.1}
+{"ts": "2026-12-05T21:37:06", "stage": "propose_l1 (batch)", "model": "gemini-3.8-flash", "calls": 12, "tokens_in": 45599, "tokens_cached": 0, "tokens_out": 1221, "usd": 0.0194, "minutes": 2.6}
+{"ts": "2026-12-05T21:38:41", "stage": "dedupe_l1 (batch)", "model": "gemini-3.8-flash", "calls": 1, "tokens_in": 1088, "tokens_cached": 0, "tokens_out": 3448, "usd": 0.0069, "minutes": 1.6}
+{"ts": "2026-12-05T21:41:26", "stage": "assign_l1 (batch)", "model": "gemini-3.8-flash", "calls": 487, "tokens_in": 1202662, "tokens_cached": 0, "tokens_out": 50978, "usd": 0.5466, "minutes": 2.7}
+{"ts": "2026-12-05T21:44:36", "stage": "rename_l1 (batch)", "model": "gemini-3.8-flash", "calls": 70, "tokens_in": 46744, "tokens_cached": 0, "tokens_out": 5120, "usd": 0.0271, "minutes": 3.1}
+{"ts": "2026-12-05T21:46:47", "stage": "propose_l2 (batch)", "model": "gemini-3.8-flash", "calls": 2, "tokens_in": 5794, "tokens_cached": 0, "tokens_out": 197, "usd": 0.0025, "minutes": 2.1}
+{"ts": "2026-12-05T21:48:52", "stage": "dedupe_l2 (batch)", "model": "gemini-3.8-flash", "calls": 1, "tokens_in": 311, "tokens_cached": 0, "tokens_out": 462, "usd": 0.001, "minutes": 2.1}
+{"ts": "2026-12-05T21:50:27", "stage": "assign_l2 (batch)", "model": "gemini-3.8-flash", "calls": 70, "tokens_in": 36267, "tokens_cached": 0, "tokens_out": 10130, "usd": 0.0326, "minutes": 1.6}
+{"ts": "2026-12-05T21:53:04", "stage": "rename_l2 (batch)", "model": "gemini-3.8-flash", "calls": 10, "tokens_in": 6048, "tokens_cached": 0, "tokens_out": 730, "usd": 0.0036, "minutes": 2.6}
+{"ts": "2026-12-05T21:54:41", "stage": "privacy (batch)", "model": "gemini-3.8-flash", "calls": 558, "tokens_in": 141262, "tokens_cached": 0, "tokens_out": 28075, "usd": 0.1056, "minutes": 1.6}

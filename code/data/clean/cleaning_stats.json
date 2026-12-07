@@ -1,0 +1,16 @@
+{
+  "raw": 632530,
+  "after_language": 320324,
+  "empty_user_turns_dropped": 2133,
+  "empty_convs_dropped": 0,
+  "before_dedup": 320324,
+  "users_before_dedup": 196461,
+  "top1pct_user_share_before": 0.25237884142305916,
+  "after_exact_dedup": 244425,
+  "after_user_neardup": 201171,
+  "after_template_cap": 113074,
+  "users_after_dedup": 55130,
+  "top1pct_user_share_after_dedup": 0.20238074181509455,
+  "in_analysis_sample": 100989,
+  "top1pct_user_share_analysis": 0.10693243818633713
+}

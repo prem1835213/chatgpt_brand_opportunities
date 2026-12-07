@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Inquiry Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* VOICE a researcher's working notebook made presentable: first person plural, honest about wrong turns
+   IDEA a field log: dated chapters down a single rule, each entry tagged by what kind of step it was
+   PICTURE "the narrowing": six numbers from 632,530 chats to 230 brand moments, each with the question that moved it
+   COLOUR white, ink, blue for questions, vermilion for turning points, grey for dead ends, green for findings; night #121417
+   TYPE Schibsted Grotesk for headings, tags and numbers; Source Serif 4 for reading text
+   LAYOUT 760px column with the timeline rule on the left; the narrowing and turning points break out wide; phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eceae6);--mut:light-dark(#5f646c,#a3a8ae);--rule:light-dark(#e2e2df,#2c3036);
+--q:light-dark(#1f5fa8,#6aa5e8);--t:light-dark(#d23b16,#ff6a3d);--d:light-dark(#7b8088,#8d939b);--f:light-dark(#1d7a46,#5cc98a);--m:light-dark(#16181d,#eceae6);
+--panel:light-dark(#f6f4f0,#1b1e22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.col{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.wide{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3,.sans,.tag,.btns,.num,.tp,.lbl{font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.03;letter-spacing:-.025em;margin:26px 0 12px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(23px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h3{font-weight:700;font-size:18px;margin:0 0 4px;line-height:1.3}
+p{margin:0 0 12px}
+a{color:var(--q)}
+.kick{display:inline-block;font:700 14px "Schibsted Grotesk",sans-serif;color:var(--t);margin-top:26px}
+.dek{font-size:clamp(18px,2.1vw,21px);line-height:1.45}
+.narrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:26px 0 8px;border-top:3px solid var(--ink)}
+.nstep{padding:12px 12px 12px 0;border-right:1px solid var(--rule);position:relative}
+.nstep:last-child{border-right:0}
+.nstep .num{display:block;font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;line-height:1}
+.nstep .lbl{display:block;font-size:13px;font-weight:700;margin:4px 0 6px}
+.nstep p{font:400 13.5px/1.4 "Schibsted Grotesk",sans-serif;color:var(--mut);margin:0}
+.nstep.hot .num{color:var(--t)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:4;border-bottom:1px solid var(--rule)}
+.btns button{font:600 14px "Schibsted Grotesk",sans-serif;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer;min-height:38px}
+.btns button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btns button:focus-visible{outline:3px solid var(--q);outline-offset:2px}
+.chap{padding:34px 0 6px}
+.chap .when{font:600 13px "Schibsted Grotesk",sans-serif;color:var(--mut);margin-bottom:4px}
+.tl{position:relative;margin:14px 0 0;padding-left:26px;border-left:2px solid var(--rule)}
+.e{position:relative;margin:0 0 16px}
+.e::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--c,var(--ink))}
+.e.q{--c:var(--q)}.e.t{--c:var(--t)}.e.d{--c:var(--d)}.e.f{--c:var(--f)}.e.m{--c:var(--m)}
+.e.t::before{background:var(--t)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.01em;color:var(--c);margin-bottom:2px}
+.e blockquote{margin:2px 0 6px;font-style:italic;color:var(--ink)}
+.e .so{font:400 15px/1.5 "Schibsted Grotesk",sans-serif;color:var(--mut)}
+.e .so b{color:var(--ink)}
+.e.hide{display:none}
+.tps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.tp{background:var(--panel);border-top:4px solid var(--t);padding:14px 16px;font-size:14.5px;line-height:1.45}
+.tp b{display:block;font-size:16px;margin-bottom:6px}
+.tp .from{color:var(--mut)}
+.dead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.dead div{border:1.5px dashed var(--d);border-radius:6px;padding:12px 14px;font:400 14.5px/1.5 "Schibsted Grotesk",sans-serif}
+.dead b{display:block}
+ol.arc{padding-left:22px}
+ol.arc li{margin-bottom:10px}
+ol.arc li b{font-family:"Schibsted Grotesk",sans-serif}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.links a{font:600 14px "Schibsted Grotesk",sans-serif;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px}
+footer{font:400 14px/1.5 "Schibsted Grotesk",sans-serif;color:var(--mut);padding:24px 0 50px;border-top:1px solid var(--rule);margin-top:36px}
+@media(max-width:860px){.narrow{grid-template-columns:repeat(3,minmax(0,1fr))}.nstep:nth-child(3){border-right:0}.tps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.narrow{grid-template-columns:repeat(2,minmax(0,1fr))}.nstep{border-right:0}.dead{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="col">
+  <span class="kick">The inquiry journey · how we got here</span>
+  <h1>From "map the buyer funnel" to "brands show up when people ask like shoppers"</h1>
+  <p class="dek">A record of the thinking behind the story: the questions asked, what each answer showed, where a hypothesis failed, and why the analysis turned when it did. Read it top to bottom, or filter to just the questions, the turning points, or the dead ends.</p>
+  <div class="links"><a href="story.html">The story</a><a href="methods.html">The methods</a><a href="clio_explorer.html">The Clio explorer</a></div>
+</header>
+
+<section class="wide" aria-labelledby="nar-h">
+  <h2 id="nar-h" class="sans" style="font-size:20px;margin-top:24px">The narrowing: six numbers, six questions</h2>
+  <div class="narrow">
+    <div class="nstep"><span class="num">632,530</span><span class="lbl">raw chats</span><p>What are people actually doing with AI?</p></div>
+    <div class="nstep"><span class="num">24,377</span><span class="lbl">US conversations, cleaned</span><p>Which of them are real people, not bots and power users?</p></div>
+    <div class="nstep"><span class="num">645</span><span class="lbl">tagged buyers (2.6%)</span><p>Who is buying something?</p></div>
+    <div class="nstep"><span class="num">1,533</span><span class="lbl">with implicit buyers (6.3%)</span><p>Who is buying but doesn't sound like it? (a broader definition)</p></div>
+    <div class="nstep"><span class="num">744</span><span class="lbl">where a brand could help</span><p>Where could a brand appear?</p></div>
+    <div class="nstep hot"><span class="num">230</span><span class="lbl">brand moments</span><p>Where should a brand appear, and does it?</p></div>
+  </div>
+  <p class="sans" style="font-size:14px;color:var(--mut)">The count went up once, from 645 to 1,533, when it turned out the buyer tag was too narrow. It went down hardest at the end, when "could" turned out not to be "should".</p>
+</section>
+
+<section class="col">
+  <div class="btns" role="group" aria-label="Show">
+    <button type="button" data-f="all" aria-pressed="true">Everything</button>
+    <button type="button" data-f="q" aria-pressed="false">My questions</button>
+    <button type="button" data-f="t" aria-pressed="false">Turning points</button>
+    <button type="button" data-f="d" aria-pressed="false">Dead ends</button>
+    <button type="button" data-f="f" aria-pressed="false">Findings</button>
+    <button type="button" data-f="m" aria-pressed="false">Method decisions</button>
+  </div>
+
+  <div class="chap">
+    <div class="when">Chapter 1</div>
+    <h2>Starting point: a buyer funnel</h2>
+    <div class="tl">
+      <div class="e q"><span class="tag">Question</span><h3>The starting question was open: how do people use AI, and what does that mean for brands?</h3><p class="so">My first framing was a <b>buyer funnel</b>: where in the buying journey do people turn to AI, and how does the assistant behave at each stage? Does it name brands, give prices, compare, or hedge?</p></div>
+      <div class="e m"><span class="tag">Method decision</span><h3>Use WildChat-4.8M, the newer release, not the original</h3><p class="so">It runs to July 2025, with newer models that know more brands. 17 of 86 shards, English only, then de-duplication, a cap on shared templates and a cap of 20 conversations per user, so that bots and power users don't define "normal".</p></div>
+      <div class="e d"><span class="tag">Dead end</span><h3>Keyword filters for shoppers</h3><p class="so">Reading the first 100 prompts, only about 2 were genuine buyer questions. Prompts with shopping words like "best" or "price" were mostly seller automation (product titles, fake "personal experience" reviews) and homework ("choose the best answer"). <b>We dropped keyword filters</b>: we didn't know what to look for yet.</p></div>
+      <div class="e t"><span class="tag">Turning point</span><h3>Buying is rare, so map everything first</h3><p class="so">Rather than guess at a funnel, we decided to see what all 24,377 US conversations are about, bottom-up, and find the buyers inside that map.</p></div>
+    </div>
+  </div>
+
+  <div class="chap">
+    <div class="when">Chapter 2</div>
+    <h2>Mapping everything with Clio</h2>
+    <div class="tl">
+      <div class="e q"><span class="tag">My question</span><blockquote>"I want to implement CLIO on the US users in the dataset to understand the user conversations and what they are like… an interactive viewer with drill-down on each cluster."</blockquote><p class="so">We followed Anthropic's Clio method: structured facets per conversation, embeddings, clusters, a model-named hierarchy, and a privacy check at every level.</p></div>
+      <div class="e m"><span class="tag">Method decision</span><h3>Pick the model on cost, and pilot before spending</h3><p class="so">We weighed three Gemini models and chose Gemini 3.8 Flash. We ran a 200-conversation pilot first. It showed homework tagged as the education industry and coding tagged as software, so we tightened the industry rule and froze the prompt.</p></div>
+      <div class="e q"><span class="tag">My question</span><blockquote>"If we're going to run the facets we should probably accept more facet types… I don't want to have to rerun everything. How did Anthropic do it?"</blockquote><p class="so">The facet pass is the one expensive step, so we expanded it once. We added intent and topic, which I had asked about, plus product category, the brands the assistant recommends, templated and dissatisfied flags, interaction mode, and six assistant-behaviour flags. <b>Two of those (product category and the brand lists) later made the buyer analysis possible.</b></p></div>
+      <div class="e m"><span class="tag">Method decision</span><h3>Parallelize, then switch to the Batch API at the daily cap</h3><p class="so">Facets were extracted for 24,367 conversations (10 refused by Gemini's safety filter), at $30.71 for the whole Clio pipeline. The result: 487 → 70 → 10 clusters in a browsable explorer, validated by a reviewer agent: summaries 98% right, commercial role 100%.</p></div>
+      <div class="e f"><span class="tag">Finding</span><h3>One bot campaign hides in plain sight</h3><p class="so">1,223 conversations were one promotional blog template for a software-testing tool, from 267 rotating IPs. Neither the templated flag nor the power-user check caught it. I chose to leave it unflagged in the viewer and caveat it instead.</p></div>
+    </div>
+  </div>
+
+  <div class="chap">
+    <div class="when">Chapter 3</div>
+    <h2>First findings, and a hypothesis that didn't survive</h2>
+    <div class="tl">
+      <div class="e q"><span class="tag">My questions</span><h3>What kinds of conversation are there? Understanding vs. information vs. generation? Where do buyers and sellers show up? What do buyers ask?</h3><p class="so">Answered in the Clio findings report. People use the chatbot about equally to <b>produce text</b> and to <b>find things out</b>. Buyers are 2.6% of conversations.</p></div>
+      <div class="e d"><span class="tag">Dead end · my hypothesis</span><blockquote>"The largest share is producing marketing copy… mostly to generate blog posts, so that is currently a HUGE use case of AI."</blockquote><p class="so">Marketing copy was the largest cluster, but <b>95% of blog-post tasks came from the one bot campaign</b>. Among conversations people actually typed, marketing ranked fifth. Lesson: check who is behind a big number before reading it as behaviour.</p></div>
+      <div class="e q"><span class="tag">My question</span><blockquote>"Isn't it odd that 46% of buyer conversation goals are decide-or-buy, but the purchase funnel stage is low?"</blockquote><p class="so">Not odd: a goal is <i>why</i> someone asks, and a stage is <i>where</i> they are. Deciding comes before buying. "Decide or buy" conversations were 91% explore or evaluate, so we renamed "purchase" to "ready to buy".</p></div>
+      <div class="e f"><span class="tag">Finding</span><h3>People use AI to make up their minds, then buy somewhere else</h3><p class="so">Only 6% of buyer conversations were at the ready-to-buy point.</p></div>
+      <div class="e q"><span class="tag">My question</span><h3>Which industries' buyers see fewer brand names? And where is health and wellness?</h3><p class="so">Real estate almost never saw a brand, and finance named brands without endorsing them. My own read of the clusters found that fitness and nutrition had an unusually high buyer share, and that pointed at skincare.</p></div>
+    </div>
+  </div>
+
+  <div class="chap">
+    <div class="when">Chapter 4</div>
+    <h2>The skincare problem: getting "who is a buyer" right</h2>
+    <div class="tl">
+      <div class="e t"><span class="tag">Turning point · my observation</span><blockquote>"This conversation [1688311] was tagged as buyer but [1643055] was not… in traditional marketing, brands would want to also capture users at this stage."</blockquote><p class="so">Two kojic-acid skincare questions sat in the same cluster: one tagged buyer, one not. I read this as a sign of a <b>systemic problem with how buyers were identified</b>, not a one-off slip. Every later number depends on who counts as a buyer: which industries, what buyers ask, how often brands appear. So the buyer set had to be right before anything else.</p></div>
+      <div class="e m"><span class="tag">Method decision</span><h3>Broaden the definition of a buyer</h3><p class="so"><b>Before:</b> Gemini's commercial-role facet, where the user is choosing, buying, booking or dealing with something they bought. That gave 645 conversations, 2.6%.<br><b>After:</b> the user is researching, using or trying to solve a problem around something people buy (a product, product type, ingredient, subscription, service, course or trip), so that a brand in that space would plausibly want to appear in the answer. That covers both questions: <i>direct</i> buyers ask about a product or product type ("does this body wash lighten skin?"), and <i>adjacent</i> buyers have a need usually met by buying ("how do I reduce melanin?").</p></div>
+      <div class="e m"><span class="tag">Method decision</span><h3>Find the missed buyers with two approaches</h3><p class="so">We suspected many untagged conversations were really buyers. Reading all 23,722 of them wasn't practical, so we used what the Clio pass already knew to point at likely ones:</p>
+        <ol class="so" style="margin:4px 0 8px;padding-left:20px">
+          <li><b>From the facets:</b> Gemini had named a product or service category in many conversations it didn't tag as buyers. Something purchasable was in play.</li>
+          <li><b>From similarity:</b> conversations whose nearest neighbours in the Clio embedding space were tagged buyers, so they read like buyer conversations even if the tag missed them.</li>
+        </ol>
+        <p class="so">Reviewer agents then applied the broader definition to whatever the two approaches flagged.</p></div>
+      <div class="e m"><span class="tag">Method decision</span><h3>Test the approaches on a sample before screening everything</h3><p class="so">Agents judged a stratified sample of 350 untagged conversations, with 40 hidden tagged buyers as a control. Where both approaches fired, 82% qualified; where neither did, none of the 90 sampled did. The control passed (90% judged buyers). The estimate was about 1,065 missed buyers, against 645 tagged. The approaches worked, and the conversations neither one flagged (16,841) could safely be skipped.</p></div>
+    </div>
+  </div>
+
+  <div class="chap">
+    <div class="when">Chapter 5</div>
+    <h2>Reading every buyer conversation</h2>
+    <div class="tl">
+      <div class="e q"><span class="tag">My question</span><h3>Across buyers and implicit buyers: by industry, who names brands, which industries get the fewest, and why?</h3><p class="so">To answer properly we had to identify every implicit buyer and read the assistant's answers, not just the summaries.</p></div>
+      <div class="e m"><span class="tag">Method decision · mine</span><blockquote>"Instead of using Gemini, can you launch subagents to do this work?"</blockquote><p class="so">We used Claude reviewer agents throughout. Ten agents screened all 4,143 conversations flagged by either approach and found 996 implicit buyers, agreeing 87% with the earlier sample. Then 24 agents coded all 1,533 transcripts, cross-checked against Gemini's own brand lists (93% agreement).</p></div>
+      <div class="e f"><span class="tag">Finding</span><h3>The buyer set more than doubled, and moved toward everyday needs</h3><p class="so">645 tagged buyers became 1,533 buyer conversations, 2.6% → 6.3% of all US conversations. The missed buyers were concentrated where people don't sound like shoppers: 89% of health buyer conversations and 73% of food ones came from the expansion. Without it, the health finding at the heart of the story wouldn't exist.</p></div>
+      <div class="e f"><span class="tag">Finding</span><h3>Brands go missing where people ask about needs, not products</h3><p class="so">When someone asks what to get, the assistant names brands nearly 9 times in 10. Real estate, health and food rarely see brands because their users ask about symptoms, safety, money and messages.</p></div>
+      <div class="e q"><span class="tag">My question</span><blockquote>"What is 'naming a brand' vs 'recommending a brand'?"</blockquote><p class="so">Naming includes echoing the user's own brand, explaining it, or listing it. Recommending means steering the user to choose it. That distinction became central.</p></div>
+      <div class="e d"><span class="tag">Partly a dead end · my hypothesis</span><blockquote>"Price or cost feels like uncaptured SEO… pricing is usually for products, so this is a great opportunity for brands."</blockquote><p class="so">Only about half of price questions were about something a brand sells. The rest were in-game values and loan maths. Where it applied, the assistant gave figures 79% of the time but named a seller only 21%: a real but small gap. Safety questions got no recommendations at all, and 74% were referred to a professional.</p></div>
+    </div>
+  </div>
+
+  <div class="chap">
+    <div class="when">Chapter 6</div>
+    <h2>Unmet needs, and when a brand actually belongs</h2>
+    <div class="tl">
+      <div class="e f"><span class="tag">Finding · what prompted the next question</span><h3>The expansion surfaced many "unmet needs"</h3><p class="so">Most of the new implicit buyers asked about a need, not a product. In "advice on a need" conversations, reviewers often saw room for a product the assistant never named. In diet and nutrition, for example, 13 conversations could have used a calorie tracker, a cookbook or a supplement, and none got one.</p></div>
+      <div class="e q"><span class="tag">My question</span><blockquote>"Could we turn this into a metric… the difference between brand opportunity and assistant names or recommends? What should the entity be: cluster, topic, industry?"</blockquote><p class="so">Five agents rated every conversation 0–3 for brand opportunity from the request alone, and an explorer showed the gap by industry, need, topic and product category. A blind second rating agreed within one point 98% of the time. Headline: 744 opportunities, 427 unmet. Advice and product-detail questions were the two largest groups of the unmet.</p></div>
+      <div class="e t"><span class="tag">Turning point · my challenge</span><blockquote>"Sometimes it might be unnatural… if I google behavioural intervention for autism, I get informational resources. But magnesium supplements do show up in Google Shopping. How can we identify when a brand SHOULD be provided?"</blockquote><p class="so">The autism case was a clear unmet need: the parent needed help. But the answer met it with an intervention plan, and naming a therapy-provider brand would have been unnatural. <b>An unmet need isn't the same as a missing brand.</b> The test I proposed: does a search engine show products for this question, or information?</p></div>
+      <div class="e m"><span class="tag">Method decision</span><h3>Use search as the referee</h3><p class="so">First, we tightened the definition: a conversation counts only when two independent judges agree a brand is the answer (the request-only rating and the transcript coder). Then agents who didn't know the tiers turned 55 conversations into the equivalent search queries, ran them, and labelled the top results as products or information. Only the strictest tier looked like shopping: 77% commercial results, against 20–32% for the rest, which returned mostly guides, like the autism search.</p></div>
+      <div class="e f"><span class="tag">Finding</span><h3>Where a brand should appear, the assistant recommends one 82% of the time</h3><p class="so">The "427 unmet" was mostly needs answered well without a brand. The real misses are few and specific: comparisons where the assistant won't pick. The rest is a content opportunity: being the source an informational answer draws on.</p></div>
+    </div>
+  </div>
+
+  <div class="chap">
+    <div class="when">Chapter 7</div>
+    <h2>Stepping back to a clear story</h2>
+    <div class="tl">
+      <div class="e t"><span class="tag">Turning point · my reaction</span><blockquote>"I feel like this makes things much murkier… Did we go too deep down a rabbit hole? Can we still make claims about industries that would be useful for marketers?"</blockquote><p class="so">The deep dive hadn't broken the original story; it explained it. We reframed every industry as two numbers: <b>how often people ask a shopping-style question</b> (brand moments) and <b>how often the assistant delivers a brand when they do</b>. Health's low brand rate is about how people ask, not the AI holding back.</p></div>
+      <div class="e q"><span class="tag">My questions</span><h3>What are implicit buyers? What's the converse: which questions don't get brands? Software is interesting: how many brands get named, and how can a brand stand out?</h3><p class="so">Software answers name a median of 7 brands. 542 different brands were recommended across 118 conversations, and the top one appeared in only 11%. The assistant usually lists without crowning a winner and justifies each pick by fit for a use case. In software, being mentioned is easy; standing out is the problem.</p></div>
+      <div class="e m"><span class="tag">Method decision · mine</span><blockquote>"A story board / narrative, NOT a document… something like a 538 investigation."</blockquote><p class="so">We built the story as an interactive feature, opening with every buyer conversation as a square.</p></div>
+      <div class="e d"><span class="tag">Dead end · my edit</span><h3>Comparisons belong to software, and the education section is extraneous</h3><p class="so">On checking, half of all comparisons were software and electronics. Education's apparent "under-delivery" turned out to be universities and books, which our coding doesn't count as brands. We moved comparisons into the software chapter and cut education.</p></div>
+    </div>
+  </div>
+
+  <div class="chap">
+    <div class="when">Chapter 8</div>
+    <h2>Making it checkable</h2>
+    <div class="tl">
+      <div class="e m"><span class="tag">Method decision</span><h3>Methods with diagrams, a self-contained folder, reproducible agent inputs</h3><p class="so">Every reviewer-agent wave's inputs can be regenerated byte-for-byte, and every number in the story rebuilds from the included outputs without any API calls.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wide" style="padding-top:40px">
+  <h2>Six turning points</h2>
+  <div class="tps">
+    <div class="tp"><b>Buying is rare, so map everything first</b><span class="from">From a guessed funnel to a bottom-up Clio map of 24,377 conversations.</span></div>
+    <div class="tp"><b>The blog boom was one bot</b><span class="from">From "marketing copy is a huge use case" to checking who is behind a big number.</span></div>
+    <div class="tp"><b>The skincare pair</b><span class="from">A systemic flaw in who counted as a buyer. We broadened the definition, found the missed buyers with two approaches (facets and similarity), and the set more than doubled.</span></div>
+    <div class="tp"><b>Read every transcript</b><span class="from">From summaries to subagents reading the assistant's answers, which made "named vs. recommended" measurable.</span></div>
+    <div class="tp"><b>Could isn't should</b><span class="from">The autism case: an unmet need isn't a missing brand. Search became the referee, turning a 427-conversation "gap" into 230 validated brand moments, 82% delivered.</span></div>
+    <div class="tp"><b>Two numbers per industry</b><span class="from">From a murky metric to a clear story: how people ask × whether the AI delivers.</span></div>
+  </div>
+
+  <h2 style="margin-top:30px">Dead ends, and what each taught</h2>
+  <div class="dead">
+    <div><b>Keyword filters for shoppers</b>Shopping words mostly found bots and homework. Lesson: let the data show what buying looks like.</div>
+    <div><b>"Blog posts are a huge use case"</b>One template from 267 rotating IPs. Lesson: volume isn't behaviour until you check who produced it.</div>
+    <div><b>The "427 unmet opportunities"</b>It counted unmet needs as missing brands, but many needs are best met with information. Lesson: validate a metric against an outside signal, here what a search engine shows.</div>
+    <div><b>"Education under-delivers"</b>It was answering with schools and books. Lesson: check what a definition excludes before reading a gap.</div>
+    <div><b>Price as an SEO gap</b>Only half of price questions involve a brand at all. Lesson: break a category down before generalising.</div>
+    <div><b>The funnel-stage focus</b>Stages describe where people are, but the brand question turned on how they ask. Lesson: follow the variable that explains the outcome.</div>
+  </div>
+</section>
+
+<section class="col" style="padding-top:26px">
+  <h2>How to tell it in a presentation</h2>
+  <ol class="arc">
+    <li><b>The question.</b> How do brands show up when people use AI? Most people aren't shopping: buyers are about 6% of conversations, implicit buyers included. <i>Show: the story's use-of-AI chart.</i></li>
+    <li><b>The method in one breath.</b> A Clio map of every US conversation, then reviewer agents reading every buyer transcript. Every judgement was cross-checked. <i>Show: the methods page's pipeline map.</i></li>
+    <li><b>The core finding.</b> Ask like a shopper and the AI names brands; ask anything else and it rarely does (82% vs 14%). <i>Show: the grid of squares, grouped by how people asked.</i></li>
+    <li><b>The industry lens.</b> Health is low because people ask about needs and safety, not products. Its openings are the informational answer and the referral. <i>Show: the health chapter.</i></li>
+    <li><b>The competitive lens.</b> In software everyone is in the list. Stand out with a clear "best for" niche and by winning the head-to-head. <i>Show: the software chapter.</i></li>
+    <li><b>How I got there.</b> Two hypotheses failed, the blog boom and the opportunity gap, and each failure sharpened the definition of a brand moment. <i>Show: this page's turning points.</i></li>
+  </ol>
+</section>
+<footer class="col">Companion pages: <a href="story.html">story.html</a> · <a href="methods.html">methods.html</a> · <a href="clio_explorer.html">clio_explorer.html</a>. The quotes are my own questions from the working sessions, lightly edited for typos.</footer>
+<script>
+{
+const btns = document.querySelectorAll('.btns button'), entries = document.querySelectorAll('.e'), chaps = document.querySelectorAll('.chap');
+btns.forEach(b => b.addEventListener('click', () => {
+  const f = b.dataset.f;
+  btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+  entries.forEach(e => e.classList.toggle('hide', f !== 'all' && !e.classList.contains(f)));
+  chaps.forEach(c => c.style.display = c.querySelector('.e:not(.hide)') ? '' : 'none');
+}));
+}
+</script>
+</body>
+</html>

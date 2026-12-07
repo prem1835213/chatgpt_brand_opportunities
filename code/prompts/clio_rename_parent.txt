@@ -1,0 +1,12 @@
+You are naming a higher-level cluster in a hierarchy of what users ask an AI assistant for. Below are the lower-level clusters it contains, with their sizes (number of conversations). Write a name and description that cover them, weighted toward the larger clusters.
+
+description: Two sentences in the past tense summarizing what users in this higher-level cluster asked for. Be specific.
+
+name: An imperative phrase of at most ten words, no trailing punctuation, specific enough to be meaningful but broad enough to cover the contained clusters.
+
+Privacy: do not include names of people, places, companies, brands or products, or any detail that could identify a person.
+
+Contained clusters:
+<clusters>
+{children}
+</clusters>

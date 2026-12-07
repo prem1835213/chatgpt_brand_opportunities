@@ -1,0 +1,12 @@
+You are building a hierarchy of what users ask an AI assistant for. Below are candidate names for higher-level clusters, proposed separately for different parts of the data, so many overlap or say the same thing in different words.
+
+Merge them into a final list of {n} distinct higher-level clusters (no fewer than {lo} and no more than {hi}). Combine near-duplicates, keep distinctions that matter, and make sure the final list still covers everything the candidates cover. Each final cluster needs:
+- name: an imperative phrase of at most ten words, no trailing punctuation;
+- description: one sentence saying what belongs in it.
+
+Do not include names of people, places, companies, brands or products.
+
+Candidate names:
+<candidates>
+{candidates}
+</candidates>

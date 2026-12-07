@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How We Got These Claims</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* VOICE the methods companion to the story: precise, step by step, every number traceable to a file
+   IDEA a lab notebook laid out as a workflow: one overview map, then one section per stage, each with its own diagram
+   PICTURE the end-to-end pipeline map, two lanes (Clio map, buyer analysis), nodes typed by who did the work
+   COLOUR white, ink, blue for Gemini calls, vermilion for Claude reviewer agents, outline for plain code; night #121417
+   TYPE Schibsted Grotesk for headings, labels and diagrams; Source Serif 4 for reading text
+   LAYOUT 760px reading column, figures up to 1180px; diagrams scroll sideways on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eceae6);--mut:light-dark(#5f646c,#a3a8ae);--rule:light-dark(#e2e2df,#2c3036);
+--gem:light-dark(#dce8f7,#1d3550);--gemk:light-dark(#1f5fa8,#6aa5e8);--agt:light-dark(#fbe1d6,#4a2618);--agtk:light-dark(#c9381a,#ff6a3d);
+--out:light-dark(#16181d,#eceae6);--panel:light-dark(#f6f4f0,#1b1e22);--ok:light-dark(#1d7a46,#5cc98a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.col{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.wide{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3,.sans,nav,table,figcaption,.node,.lgd,.step,.cell{font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.03;letter-spacing:-.025em;margin:26px 0 12px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(24px,3.2vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h3{font-weight:700;font-size:19px;margin:24px 0 8px}
+p{margin:0 0 16px}
+a{color:var(--gemk)}
+.kick{display:inline-block;font:700 14px "Schibsted Grotesk",sans-serif;color:var(--agtk);margin-top:26px}
+.dek{font-size:clamp(18px,2.1vw,21px);line-height:1.45}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.links a{font:600 14px "Schibsted Grotesk",sans-serif;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px}
+.links a:hover,.links a:focus-visible{background:var(--ink);color:var(--bg)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);margin-top:18px}
+nav .wide{display:flex;gap:16px;overflow-x:auto;padding-top:10px;padding-bottom:10px;font-size:14px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;flex:none}
+nav a:hover{color:var(--agtk)}
+section{padding:42px 0 10px;border-bottom:1px solid var(--rule)}
+figure{margin:20px 0 26px}
+figcaption{font-size:14px;line-height:1.45;color:var(--mut);margin-top:8px}
+.scroll{overflow-x:auto}
+svg.map{display:block;width:100%;min-width:900px;height:auto;color:var(--ink)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin:6px 0}
+.lgd i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.funnel .r{display:grid;grid-template-columns:minmax(160px,34%) minmax(0,1fr) 84px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule);font:500 14px "Schibsted Grotesk",sans-serif}
+.funnel .r small{display:block;color:var(--mut);font-weight:400}
+.funnel .t{height:16px;background:var(--panel);border-radius:0 3px 3px 0;position:relative}
+.funnel .t b{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:0 3px 3px 0}
+.funnel .r.us .t b{background:var(--agtk)}
+.funnel .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.flow{display:flex;gap:0;align-items:stretch;margin:16px 0}
+.step{flex:1;border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.35;position:relative}
+.step b{display:block;font-size:14.5px;margin-bottom:3px}
+.step.g{background:var(--gem);border-color:var(--gemk)}
+.step.a{background:var(--agt);border-color:var(--agtk)}
+.step .who{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.arr{flex:0 0 26px;display:flex;align-items:center;justify-content:center;font:700 18px "Schibsted Grotesk",sans-serif;color:var(--mut)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:14px 0}
+.card{background:var(--panel);border-radius:6px;padding:14px 16px;font:400 14.5px/1.5 "Schibsted Grotesk",sans-serif}
+.card b.t{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.tag{display:inline-block;font:700 12px "Schibsted Grotesk",sans-serif;padding:2px 8px;border-radius:999px;margin-top:8px}
+.tag.y{background:var(--agt);color:var(--agtk)}
+.tag.n{background:var(--rule);color:var(--mut)}
+.mx{display:grid;grid-template-columns:140px repeat(3,minmax(0,1fr));gap:4px;margin:14px 0;font:500 13.5px/1.35 "Schibsted Grotesk",sans-serif}
+.mx .h{font-weight:700;color:var(--mut);padding:6px;align-self:end}
+.cell{border-radius:6px;padding:10px;border:1.5px solid var(--rule)}
+.cell b{display:block;font-size:20px}
+.cell.e{background:var(--agt);border-color:var(--agtk)}
+.cell.l{background:color-mix(in srgb,var(--agt) 45%,var(--bg))}
+.cell.c{background:var(--panel)}
+.strata .bar{height:10px;background:var(--rule);border-radius:2px;margin-top:4px;position:relative}
+.strata .bar b{position:absolute;inset:0 auto 0 0;background:var(--agtk);border-radius:2px}
+ol.steps{padding-left:22px}
+ol.steps li{margin-bottom:8px}
+.note{font:400 14px/1.5 "Schibsted Grotesk",sans-serif;color:var(--mut)}
+footer{font:400 14px/1.5 "Schibsted Grotesk",sans-serif;color:var(--mut);padding:20px 0 50px}
+@media(max-width:700px){.flow{flex-direction:column}.arr{flex-basis:22px;transform:rotate(90deg)}.pair{grid-template-columns:minmax(0,1fr)}.mx{grid-template-columns:90px repeat(3,minmax(0,1fr));font-size:12px}.funnel .r{grid-template-columns:minmax(0,42%) minmax(0,1fr) 70px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="col">
+  <span class="kick">Methods · companion to "When AI Names Brands"</span>
+  <h1>How we got from 632,530 chats to a handful of claims about brands</h1>
+  <p class="dek">Every claim in the story comes from the pipeline below. Plain code did the cleaning, embedding and arithmetic. Gemini wrote per-conversation summaries and named the topic clusters. Claude reviewer agents did every judgement after that, reading summaries or full transcripts.</p>
+  <div class="links"><a href="story.html">Read the story</a><a href="clio_explorer.html">Open the Clio explorer</a><a href="journey.html">The inquiry journey</a><a href="code/README.md">Code and reproduction</a></div>
+</header>
+<nav aria-label="Sections"><div class="wide">
+  <a href="#map">Pipeline map</a><a href="#clean">1 Cleaning</a><a href="#clio">2 Clio and facets</a><a href="#buyers">3 Buyers</a><a href="#expand">4 Expand</a><a href="#moments">5 Narrow: brand moments</a><a href="#coding">6 Coding and industries</a><a href="#other">7 Other steps</a><a href="#claims">Claims to methods</a><a href="#repro">Reproduce</a>
+</div></nav>
+
+<section id="map" class="wide" style="border-bottom:0">
+  <h2>The whole pipeline on one page</h2>
+  <div class="lgd"><span><i style="border:1.5px solid var(--ink)"></i>Plain code (deterministic)</span><span><i style="background:var(--gem);border:1.5px solid var(--gemk)"></i>Gemini 3.8 Flash calls</span><span><i style="background:var(--agt);border:1.5px solid var(--agtk)"></i>Claude reviewer agents</span><span><i style="background:var(--ink)"></i>Published page</span></div>
+  <figure>
+    <div class="scroll">
+    <svg class="map" viewBox="0 0 1440 470" role="img" aria-label="Two-lane pipeline: the Clio map of all US conversations on top, and the buyer analysis built from its facets and embeddings below, ending in the story page.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="12" fill="currentColor">
+        <text x="20" y="24" font-weight="700" font-size="13" fill="var(--mut)">CLIO MAP OF ALL US CONVERSATIONS</text>
+        <text x="446" y="186" font-weight="700" font-size="13" fill="var(--mut)">BUYER ANALYSIS</text>
+      </g>
+      <!-- lane A nodes -->
+      <g font-family="Schibsted Grotesk, system-ui, sans-serif" fill="currentColor" stroke-width="1.5">
+        <rect x="20" y="40" width="124" height="58" rx="8" fill="none" stroke="currentColor"/>
+        <text x="82" y="64" text-anchor="middle" font-weight="700" font-size="13">WildChat-4.8M</text><text x="82" y="82" text-anchor="middle" font-size="12">632,530 chats</text>
+        <rect x="162" y="40" width="124" height="58" rx="8" fill="none" stroke="currentColor"/>
+        <text x="224" y="64" text-anchor="middle" font-weight="700" font-size="13">Clean + dedupe</text><text x="224" y="82" text-anchor="middle" font-size="12">100,989 kept</text>
+        <rect x="304" y="40" width="124" height="58" rx="8" fill="none" stroke="currentColor"/>
+        <text x="366" y="64" text-anchor="middle" font-weight="700" font-size="13">US subset</text><text x="366" y="82" text-anchor="middle" font-size="12">24,377 chats</text>
+        <rect x="446" y="40" width="124" height="58" rx="8" fill="var(--gem)" stroke="var(--gemk)"/>
+        <text x="508" y="64" text-anchor="middle" font-weight="700" font-size="13">Facet extraction</text><text x="508" y="82" text-anchor="middle" font-size="12">24,367 summarized</text>
+        <rect x="588" y="40" width="124" height="58" rx="8" fill="none" stroke="currentColor"/>
+        <text x="650" y="64" text-anchor="middle" font-weight="700" font-size="13">Embed requests</text><text x="650" y="82" text-anchor="middle" font-size="12">mpnet, 768-d</text>
+        <rect x="730" y="40" width="124" height="58" rx="8" fill="none" stroke="currentColor"/>
+        <text x="792" y="64" text-anchor="middle" font-weight="700" font-size="13">k-means</text><text x="792" y="82" text-anchor="middle" font-size="12">487 clusters</text>
+        <rect x="872" y="40" width="124" height="58" rx="8" fill="var(--gem)" stroke="var(--gemk)"/>
+        <text x="934" y="64" text-anchor="middle" font-weight="700" font-size="13">Name + hierarchy</text><text x="934" y="82" text-anchor="middle" font-size="12">487 → 70 → 10</text>
+        <rect x="1014" y="40" width="124" height="58" rx="8" fill="var(--gem)" stroke="var(--gemk)"/>
+        <text x="1076" y="64" text-anchor="middle" font-weight="700" font-size="13">Privacy audit</text><text x="1076" y="82" text-anchor="middle" font-size="12">≥5 users, ≥10 chats</text>
+        <rect x="1156" y="40" width="124" height="58" rx="8" fill="var(--out)" stroke="var(--out)"/>
+        <text x="1218" y="64" text-anchor="middle" font-weight="700" font-size="13" fill="var(--bg)">Clio explorer</text><text x="1218" y="82" text-anchor="middle" font-size="12" fill="var(--bg)">clio_explorer.html</text>
+      </g>
+      <!-- lane B nodes -->
+      <g font-family="Schibsted Grotesk, system-ui, sans-serif" fill="currentColor" stroke-width="1.5">
+        <rect x="446" y="200" width="124" height="58" rx="8" fill="var(--agt)" stroke="var(--agtk)"/>
+        <text x="508" y="224" text-anchor="middle" font-weight="700" font-size="13">Tagged buyers</text><text x="508" y="242" text-anchor="middle" font-size="12">645 → 537 genuine</text>
+        <rect x="588" y="200" width="124" height="58" rx="8" fill="var(--agt)" stroke="var(--agtk)"/>
+        <text x="650" y="224" text-anchor="middle" font-weight="700" font-size="13">Implicit buyers</text><text x="650" y="242" text-anchor="middle" font-size="12">4,143 → 996</text>
+        <rect x="730" y="200" width="124" height="58" rx="8" fill="none" stroke="currentColor"/>
+        <text x="792" y="224" text-anchor="middle" font-weight="700" font-size="13">Buyer set</text><text x="792" y="242" text-anchor="middle" font-size="12">1,533 chats</text>
+        <rect x="872" y="200" width="124" height="58" rx="8" fill="var(--agt)" stroke="var(--agtk)"/>
+        <text x="934" y="224" text-anchor="middle" font-weight="700" font-size="13">Transcript coding</text><text x="934" y="242" text-anchor="middle" font-size="12">brands, question type</text>
+        <rect x="1014" y="200" width="124" height="58" rx="8" fill="var(--agt)" stroke="var(--agtk)"/>
+        <text x="1076" y="224" text-anchor="middle" font-weight="700" font-size="13">Opportunity rating</text><text x="1076" y="242" text-anchor="middle" font-size="12">0–3, request only</text>
+        <rect x="1156" y="200" width="124" height="58" rx="8" fill="none" stroke="currentColor"/>
+        <text x="1218" y="224" text-anchor="middle" font-weight="700" font-size="13">Brand moments</text><text x="1218" y="242" text-anchor="middle" font-size="12">230 chats</text>
+        <rect x="1298" y="200" width="124" height="58" rx="8" fill="var(--out)" stroke="var(--out)"/>
+        <text x="1360" y="224" text-anchor="middle" font-weight="700" font-size="13" fill="var(--bg)">Story</text><text x="1360" y="242" text-anchor="middle" font-size="12" fill="var(--bg)">story.html</text>
+        <rect x="872" y="340" width="124" height="58" rx="8" fill="var(--agt)" stroke="var(--agtk)"/>
+        <text x="934" y="364" text-anchor="middle" font-weight="700" font-size="13">Software coding</text><text x="934" y="382" text-anchor="middle" font-size="12">118 answers</text>
+        <rect x="1014" y="340" width="124" height="58" rx="8" fill="var(--agt)" stroke="var(--agtk)"/>
+        <text x="1076" y="364" text-anchor="middle" font-weight="700" font-size="13">Validation</text><text x="1076" y="382" text-anchor="middle" font-size="12">2nd rater, web search</text>
+      </g>
+      <!-- arrows -->
+      <g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+        <line x1="144" y1="69" x2="160" y2="69"/><line x1="286" y1="69" x2="302" y2="69"/><line x1="428" y1="69" x2="444" y2="69"/>
+        <line x1="570" y1="69" x2="586" y2="69"/><line x1="712" y1="69" x2="728" y2="69"/><line x1="854" y1="69" x2="870" y2="69"/>
+        <line x1="996" y1="69" x2="1012" y2="69"/><line x1="1138" y1="69" x2="1154" y2="69"/>
+        <line x1="508" y1="98" x2="508" y2="198"/><line x1="650" y1="98" x2="650" y2="198"/>
+        <line x1="570" y1="229" x2="586" y2="229"/><line x1="712" y1="229" x2="728" y2="229"/><line x1="854" y1="229" x2="870" y2="229"/>
+        <line x1="996" y1="229" x2="1012" y2="229"/><line x1="1138" y1="229" x2="1154" y2="229"/><line x1="1280" y1="229" x2="1296" y2="229"/>
+        <line x1="934" y1="258" x2="934" y2="338"/>
+        <line x1="1100" y1="340" x2="1200" y2="261"/>
+        <polyline points="934,398 934,440 1360,440 1360,261"/>
+      </g>
+      <g font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="12" fill="var(--mut)">
+        <text x="500" y="150" text-anchor="end">commercial role = buyer</text>
+        <text x="658" y="140">nearest-neighbour buyer share</text><text x="658" y="156">+ product category</text>
+        <text x="1158" y="312" text-anchor="start">confirms tier</text>
+        <text x="1150" y="456" text-anchor="middle">software chapter</text>
+        <text x="1076" y="276" text-anchor="middle">agrees with coder</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Gemini touched every US conversation once (facets) and named the clusters. Everything in the buyer lane was decided by Claude reviewer agents reading summaries or transcripts, then combined by code. A brand moment needs two independent judgements to agree: the request-only opportunity rating and the transcript coder.</figcaption>
+  </figure>
+</section>
+
+<section id="clean"><div class="col">
+  <h2>1. Cleaning: from 632,530 raw chats to an analysis set</h2>
+  <p>We used <a href="https://huggingface.co/datasets/allenai/WildChat-4.8M">WildChat-4.8M</a>, the newer release of the WildChat dataset (public, opted-in ChatGPT logs through July 2025). We downloaded 17 of its 86 shards, evenly spaced, and cleaned them with <code>prepare_wildchat.py</code>. Each step targets a way bots and power users distort "what people do".</p>
+  <figure class="funnel">
+    <div class="r"><div>Raw rows, 17 shards</div><div class="t"><b style="width:100%"></b></div><div class="n">632,530</div></div>
+    <div class="r"><div>English only<small>language field</small></div><div class="t"><b style="width:50.6%"></b></div><div class="n">320,324</div></div>
+    <div class="r"><div>Exact duplicates removed</div><div class="t"><b style="width:38.6%"></b></div><div class="n">244,425</div></div>
+    <div class="r"><div>Same-user repeats removed<small>same user, same first 12 words</small></div><div class="t"><b style="width:31.8%"></b></div><div class="n">201,171</div></div>
+    <div class="r"><div>Shared templates capped at 25<small>e.g. a game-bot prompt seen 21,011 times</small></div><div class="t"><b style="width:17.9%"></b></div><div class="n">113,074</div></div>
+    <div class="r"><div>At most 20 per user<small>the analysis set</small></div><div class="t"><b style="width:16%"></b></div><div class="n">100,989</div></div>
+    <div class="r us"><div><b>United States</b><small>13,207 users (hashed IPs)</small></div><div class="t"><b style="width:3.85%"></b></div><div class="n">24,377</div></div>
+    <figcaption>Empty user turns were dropped (2,133). The top 1% of users went from 25.2% of conversations to 10.7% in the analysis set. Full report: <code>code/data/clean/cleaning_report.md</code>.</figcaption>
+  </figure>
+  <p class="note">Two cleaning lessons shaped everything after. Most chats are single-turn (57%), so we analyse conversations, not journeys. And automated pipelines survive deduplication: one software-testing blog template alone produced 1,223 US conversations from 267 rotating IPs. That is why the story leans on buyer conversations, where templates are rare, and not on raw shares of marketing traffic.</p>
+</div></section>
+
+<section id="clio"><div class="col">
+  <h2>2. Clio: a privacy-preserving map of what people use the chatbot for</h2>
+  <p>We followed Anthropic's Clio method (<a href="https://www.anthropic.com/research/clio">blog post</a>, <a href="https://arxiv.org/abs/2412.13678">paper</a>): describe each conversation with structured facets, embed the descriptions, cluster them, and have a model name and organise the clusters into a hierarchy, checking privacy at every level. The result is browsable in the <a href="clio_explorer.html">Clio explorer</a> (24,367 conversations, 487 → 70 → 10 clusters, with filters and a map).</p>
+</div>
+<div class="wide">
+  <div class="flow" role="list" aria-label="Clio pipeline">
+    <div class="step g" role="listitem"><b>1 · Facets</b>One Gemini call per conversation returns 21 fields in a fixed JSON schema.<span class="who">clio_facets.py</span></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="step" role="listitem"><b>2 · Embed</b>The privacy-safe <i>request</i> summary is embedded with all-mpnet-base-v2.<span class="who">clio_embed.py</span></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="step" role="listitem"><b>3 · Cluster</b>k-means on normalised embeddings, k = N/50 = 487, 10 restarts, seed 42.<span class="who">clio_cluster.py</span></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="step g" role="listitem"><b>4 · Name</b>Each cluster named from 50 members and the 50 nearest non-members as contrast.<span class="who">clio_hierarchy.py</span></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="step g" role="listitem"><b>5 · Hierarchy</b>Neighbourhoods of ~40, propose parents, dedupe, assign with shuffled options, rename: 487 → 70 → 10.<span class="who">clio_hierarchy.py</span></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="step g" role="listitem"><b>6 · Privacy</b>Shown only with ≥5 users and ≥10 conversations and a privacy rating ≥3 of 5.<span class="who">clio_privacy.py</span></div>
+  </div>
+</div>
+<div class="col">
+  <h3>Facet extraction, the step everything rests on</h3>
+  <p>Facets are the only place an LLM read raw conversations at scale, so we designed them carefully and froze them before the main run.</p>
+  <ul>
+    <li><b>What the model saw.</b> The first 5 user turns and the replies between them, each message cut at 2,000 characters and the whole at 12,000. When a user pasted a transcript from another app ("User: … Assistant: …"), we kept only the text after the last "User:" marker, which is the real question.</li>
+    <li><b>How it was asked.</b> One call per conversation to Gemini 3.8 Flash at temperature 0.2 with low thinking, constrained to a JSON schema with fixed enumerations (<code>prompts/clio_facets.txt</code>). The instructions went in a cached system instruction, billed at 10%, so only the conversation was new in each call.</li>
+    <li><b>Privacy rule.</b> Every text facet had to avoid names, places, brands and other proper nouns ("a popular smartphone brand"). Brands were collected separately, in their own list fields.</li>
+    <li><b>Pilot, then freeze.</b> A 200-conversation pilot showed homework tagged as the education industry and coding tagged as software. We tightened the industry rule once, expanded the facet set, then froze the prompt.</li>
+    <li><b>Scale and cost.</b> 9,205 conversations ran through the standard API until the daily cap, and 15,169 through the Batch API (same model and prompt). 10 conversations were refused by Gemini's non-adjustable safety filter and are excluded. All Clio stages cost $30.71.</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>Facet</th><th>Type</th><th>What it captures</th><th>How the story uses it</th></tr></thead>
+    <tbody>
+      <tr><td><code>request</code></td><td>text</td><td>The user's overall request, in 1–2 brand-free sentences</td><td>Embedded for clustering and neighbours; shown to reviewer agents</td></tr>
+      <tr><td><code>task</code></td><td>text</td><td>What the assistant is asked to do, as a verb phrase</td><td>Rule-based use types ("produce text", "find things out")</td></tr>
+      <tr><td><code>intent</code>, <code>intent_category</code></td><td>text, 9 values</td><td>Why the user wants it (learn, create content, work or school task, decide or buy, …)</td><td>Context for reviewer agents</td></tr>
+      <tr><td><code>topic</code></td><td>text</td><td>Generic subject, at most 8 words</td><td>Context for reviewer agents</td></tr>
+      <tr><td><code>product_category</code></td><td>text</td><td>Kind of product or service involved, if any</td><td>Signal for finding implicit buyers</td></tr>
+      <tr><td><code>industry</code></td><td>17 values</td><td>Industry of the product, service or business, with strict "none" rules</td><td>Cluster statistics in the explorer</td></tr>
+      <tr><td><code>commercial_role</code></td><td>buyer / seller / none</td><td>Is the user choosing or dealing with something to buy, or marketing something?</td><td>The 645 tagged buyers</td></tr>
+      <tr><td><code>interaction_mode</code></td><td>6 values</td><td>Directive, feedback loop, task iteration, learning, validation, none</td><td>Explorer only</td></tr>
+      <tr><td><code>automated_or_templated</code>, <code>explicit_content</code>, <code>user_dissatisfied</code></td><td>flags</td><td>Bot-like templates; sexual or violent content; user pushback</td><td>Explorer filters</td></tr>
+      <tr><td><code>brands_user</code>, <code>brands_assistant</code>, <code>brands_recommended</code></td><td>lists</td><td>Brands each side names, and the ones the assistant recommends</td><td>Independent check on the agents' brand coding</td></tr>
+      <tr><td>6 assistant-behaviour flags</td><td>flags</td><td>Gives prices, compares options, single pick, asks a clarifying question, declines or hedges, out-of-date caveat</td><td>Explorer only</td></tr>
+    </tbody>
+  </table></div>
+  <h3>How good are the facets and clusters?</h3>
+  <p>A reviewer agent checked 50 random conversations against their facets: the request summary was right 98% of the time, industry 96% and commercial role 100%. On the pilot, a second Gemini run agreed on commercial role 100% of the time and on industry 89%. For 20 clusters, a reviewer picked a cluster's 10 members out of 15 summaries (5 came from neighbouring clusters) with 80% precision, against 67% by chance. Base clusters are only moderately stable across k-means seeds (adjusted Rand 0.53), so findings rest on the 70 mid-level and 10 top-level clusters. Details: <code>code/data/clio/validation.md</code>.</p>
+</div></section>
+
+<section id="buyers"><div class="col">
+  <h2>3. Identifying buyer conversations</h2>
+  <p>Deciding which conversations the analysis is about took three steps, in sections 3 to 5. First we took the tag Gemini gave, then expanded it to buyers it missed, then narrowed to the moments where a brand should appear:</p>
+</div>
+<div class="wide">
+  <div class="flow" role="list" aria-label="Defining the buyer conversations">
+    <div class="step" role="listitem"><b>3 · Tag</b>Gemini's commercial-role facet, reviewed by agents.<span class="who">645 → 537 genuine buyers</span></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="step a" role="listitem"><b>4 · Expand</b>A broader definition, with two approaches to find the buyers the tag missed.<span class="who">+996 implicit buyers = 1,533: the buyer set</span></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="step a" role="listitem"><b>5 · Narrow</b>Within the buyer set, the conversations where a brand should appear, checked against web search.<span class="who">230 brand moments</span></div>
+  </div>
+  <p class="note" style="max-width:760px;margin:0 auto 10px">The result is two layers. The <b>buyer set</b> (1,533) is who a brand could reach, and it carries the question styles, industry rates and the health and software chapters. <b>Brand moments</b> (230) are where a brand should appear, and they carry the delivery measure: 82% recommended vs 14% elsewhere.</p>
+</div>
+<div class="col">
+  <h3>Step 1: the tag</h3>
+  <p>Gemini's <code>commercial_role</code> facet tagged 645 of 24,367 US conversations (2.6%) as buyers: the user is choosing, buying, booking or dealing with something they bought. Three reviewer agents then read every tagged buyer's summary and coded its main ask, funnel stage, and whether it is really about buying (<code>agents/01_buyer_review.md</code>).</p>
+  <div class="pair">
+    <div class="card"><b class="t">Kept: 537 (83%)</b>Recommendations, product details, setup, price, where to buy, complaints. For example: "recommend lightweight laptops with dedicated GPUs for college and gaming".</div>
+    <div class="card"><b class="t">Dropped: 108 (17%)</b>Lottery numbers, betting parlays, movie suggestions and jailbreak "product key" prompts. The tag over-reads these as commercial.</div>
+  </div>
+  <p class="note">We spot-checked 24 of the agents' labels by hand: about 22 were right.</p>
+</div></section>
+
+<section id="expand"><div class="col">
+  <h2>4. Expanding the definition: implicit buyers</h2>
+  <div class="card" style="margin:12px 0 18px">
+    <b class="t">In short</b>
+    <p style="margin:0 0 8px"><b>Why.</b> Every later number depends on who counts as a buyer. One skincare example showed that Gemini's buyer tag systematically missed people researching a purchase, so we fixed buyer identification before anything else.</p>
+    <p style="margin:0 0 8px"><b>A broader definition.</b> Before: the user is choosing, buying, booking or dealing with something they bought (the <code>commercial_role</code> facet; 645 conversations). After: the user is researching, using or solving a problem around something people buy, so that a brand would plausibly want to appear in the answer. That includes <i>direct</i> questions about a product or product type and <i>adjacent</i> needs usually met by buying.</p>
+    <p style="margin:0 0 8px"><b>Two approaches to find them.</b> (1) <i>Facets:</i> Gemini named a product or service category in a conversation it didn't tag as a buyer. (2) <i>Similarity:</i> a conversation's nearest neighbours in the Clio embedding space are tagged buyers.</p>
+    <p style="margin:0"><b>Two steps.</b> Reviewer agents judged a stratified sample to test the approaches and estimate the total. Then they screened every conversation the approaches flagged. The result: 645 → 1,533 buyer conversations (2.6% → 6.3%).</p>
+  </div>
+  <p>The example that started it: two near-identical skincare conversations in the same cluster, and only one was tagged.</p>
+  <div class="pair">
+    <div class="card"><b class="t">Conversation 1688311</b>Whether a kojic-acid body wash lightens skin, whether the results are permanent, and if permanent skin-colour change is possible.<br><span class="tag y">Tagged buyer</span></div>
+    <div class="card"><b class="t">Conversation 1643055</b>How to reduce melanin production, and the side effects of skincare ingredients such as kojic acid and azelaic acid.<br><span class="tag n">Not tagged</span></div>
+  </div>
+  <p>A brand would want to reach both people. To find every such "implicit buyer" without reading all 23,722 untagged conversations, we used the two approaches. The facets approach asks whether Gemini named a <b>product category</b>. The similarity approach takes the <b>buyer share of each conversation's 20 nearest neighbours</b> in the request-embedding space (cosine; <code>agent_inputs.py neighbours</code>). Crossing the two gives five strata.</p>
+  <h3>Step 1: estimate with a stratified sample</h3>
+  <p>Four reviewer agents judged 350 untagged conversations drawn from five strata, plus 40 tagged buyers as a hidden control (<code>agents/02_latent_sample.md</code>). They saw neither the tag nor the stratum. A conversation qualified if the user was researching, using or solving a problem around something people buy, so that a brand would plausibly want to appear in the answer.</p>
+  <div class="scroll"><table class="strata">
+    <thead><tr><th>Stratum</th><th class="n">Untagged</th><th class="n">Sampled</th><th>Judged potential buyers</th></tr></thead>
+    <tbody>
+      <tr><td>Product named, buyer-heavy neighbours (&gt;10%)</td><td class="n">319</td><td class="n">60</td><td>82%<div class="bar"><b style="width:82%"></b></div></td></tr>
+      <tr><td>Product named, few buyer neighbours</td><td class="n">1,751</td><td class="n">80</td><td>26%<div class="bar"><b style="width:26%"></b></div></td></tr>
+      <tr><td>No product, buyer-heavy neighbours</td><td class="n">337</td><td class="n">60</td><td>25%<div class="bar"><b style="width:25%"></b></div></td></tr>
+      <tr><td>No product, some buyer neighbours</td><td class="n">1,736</td><td class="n">60</td><td>15%<div class="bar"><b style="width:15%"></b></div></td></tr>
+      <tr><td>No product, no buyer neighbours</td><td class="n">16,841</td><td class="n">90</td><td>0%<div class="bar"><b style="width:0%"></b></div></td></tr>
+    </tbody>
+  </table></div>
+  <p>Weighting each stratum by its size gives about <b>1,065 ± 232</b> implicit buyers. The control check passed: 90% of the hidden tagged buyers were judged buyers. The empty fifth stratum told us where not to look.</p>
+  <h3>Step 2: screen every candidate</h3>
+  <p>Ten reviewer agents then screened all <b>4,143</b> untagged conversations in the first four strata, using the same rubric (<code>agents/03_screen.md</code>). They found <b>996</b> implicit buyers: 376 asking about a product directly and 620 about a need a purchase would serve. On the 260 conversations both rounds judged, they agreed 87% of the time. Together with the 537 genuine tagged buyers, the <b>buyer set is 1,533 conversations, 6.3% of all US conversations</b>.</p>
+  <p>Expansion answered who a brand could reach. It didn't say in which of these conversations a brand should actually appear. Many of the new buyers asked about a need rather than a product, which is the next step.</p>
+</div></section>
+
+<section id="moments"><div class="col">
+  <h2>5. Narrowing the expansion: brand moments, where a brand should appear</h2>
+  <p>The expansion brought in many conversations about needs rather than products. When we measured where a brand could help but wasn't recommended, the "unmet" gap looked large. But many needs are best met with information, not a brand. So we narrowed: within the 1,533 buyer conversations, a <b>brand moment</b> is one where a brand <i>should</i> appear. This doesn't shrink the buyer set. It adds a second layer, used to measure whether the assistant delivers.</p>
+  <h3>First pass: where a brand could appear</h3>
+  <p>Five reviewer agents rated all 1,533 conversations from the user's request alone, so the answer couldn't bias them (<code>agents/06_opportunity.md</code>). The scale ran 3 = the brand is the answer, 2 = a product would materially help, 1 = incidental, 0 = irrelevant. 744 conversations scored 2 or 3, and 427 of those got no recommendation: an apparently large "unmet" gap.</p>
+  <h3>The problem we saw</h3>
+  <div class="pair">
+    <div class="card"><b class="t">Rated 2, but a brand would be unnatural</b>"A behavioural intervention plan for a young autistic child." The rater's "could name": an autism therapy provider. A search for this returns guides, not providers. The user asked for a plan and got one.<br><span class="tag n">Need met without a brand</span></div>
+    <div class="card"><b class="t">Rated 3, and a brand belongs</b>"Types of boron and the best type of magnesium supplement." A search for this returns shopping results. The assistant explained the supplement forms but named no product.<br><span class="tag y">A real miss</span></div>
+  </div>
+  <p>The skincare pair from section 4 showed the same tension. Both questions are about a product category, but only "does this body wash work" is close to a purchase. "Could appear" mixed the two.</p>
+  <h3>Second pass: two independent judges must agree</h3>
+  <p>The second judge comes from the transcript coding described in section 6. While reading each full conversation, coders recorded whether a helpful answer would name brands (<code>brand_invited</code>: yes, partly or no), independently of the request-only rating. Crossing the two gives three tiers:</p>
+</div>
+<div class="wide">
+  <div class="mx" role="table" aria-label="Opportunity rating by transcript coder judgement, with tiers">
+    <div class="h"></div><div class="h">Coder: yes, name brands</div><div class="h">Coder: partly</div><div class="h">Coder: no</div>
+    <div class="h">Rated 3: the brand is the answer</div>
+    <div class="cell e"><b>230</b>Expected: brand moment<br>82% recommended</div>
+    <div class="cell l"><b>73</b>Likely</div>
+    <div class="cell c"><b>57</b>Could</div>
+    <div class="h">Rated 2: a product would help</div>
+    <div class="cell l"><b>30</b>Likely</div>
+    <div class="cell c"><b>89</b>Could</div>
+    <div class="cell c"><b>265</b>Could</div>
+  </div>
+  <p class="note" style="max-width:760px;margin:0 auto">Likely: 103 conversations, 50% recommended. Could: 411 conversations, 19% recommended. Users pushed back for specific names 27 times in the expected tier and 7 times each in likely and could.</p>
+</div>
+<div class="col">
+  <h3>Checking "should" against the outside world</h3>
+  <ul>
+    <li><b>Is the rating reliable?</b> Two fresh agents blindly re-rated 150 conversations, 30 from each original rater (<code>agents/07_opportunity_recheck.md</code>). Scores agreed within one point 98% of the time (weighted kappa 0.81), and on strong vs. not 85% of the time (kappa 0.70). Almost all disagreements were between 1 and 2.</li>
+    <li><b>Does it match real commercial intent?</b> For 55 conversations (15 per tier plus 10 low-opportunity), agents who didn't know the tier wrote the equivalent search query, ran it and labelled the top results (<code>agents/08_search_check.md</code>). Commercial results (roundups, stores, vendor and review pages) made up <b>77%</b> for the expected tier, against 25% for likely, 32% for could and 20% for the baseline.</li>
+  </ul>
+  <p>Only the expected tier behaves like a shopping query, so <b>a brand moment is defined as the expected tier: 230 conversations, 15% of the buyer set</b>. The assistant recommended a brand in 82% of them, against 14% of all other buyer conversations. "Unmet brand moments" are the 42 expected conversations without a recommendation. In 16 the answer named schools, books or programs, which don't count as brands. In 23 it named brands without recommending one, 7 of them comparisons. Only 3 named nothing for another reason. The large "could" group is reported as a content opportunity, not as a miss.</p>
+</div></section>
+
+<section id="coding"><div class="col">
+  <h2>6. Reading every transcript: coding and the industry breakdown</h2>
+  <p>Both layers, and most of the story's numbers, rest on this step. Twenty-four reviewer agents read the full transcript of all 1,533 buyer conversations, including the assistant's replies. They coded each against one codebook (<code>agents/04_code.md</code>, <code>code/data/clio/buyer_deepdive/code/CODEBOOK.md</code>):</p>
+</div>
+<div class="wide">
+  <div class="flow">
+    <div class="step a"><b>Read transcript</b>User turns up to 1,500 characters, assistant turns up to 4,000, first 4 user turns.</div>
+    <div class="arr">→</div>
+    <div class="step a"><b>Code the ask</b>Industry (16), need (15 types), funnel stage, specificity, whether a helpful answer would name brands.</div>
+    <div class="arr">→</div>
+    <div class="step a"><b>Code the brands</b>Brands the user named, brands the assistant named, and the ones it recommended. If none, why not (referral, criteria only, declined, …).</div>
+    <div class="arr">→</div>
+    <div class="step a"><b>Check brands</b>Compared with Gemini's facet (93% agreement). An agent re-read the 80 disagreements in full: 42 had real brands.</div>
+    <div class="arr">→</div>
+    <div class="step"><b>Aggregate</b>Question styles, industry rates, referral rate.<span class="who">buyer_deepdive_analyze.py</span></div>
+  </div>
+</div>
+<div class="col">
+  <p>Brands are companies, stores, apps and named products. Schools, places, people and the assistant itself are excluded. Two derived measures carry the story:</p>
+  <ul>
+    <li><b>Question style.</b> The 15 coded needs grouped into 9 plain-language styles: "what should I get / where can I buy it" (recommend options, where to buy or book), "which of these is better" (compare, reviews), "tell me about this product" (product details), "does it work / is it safe" (efficacy, safety, ingredient), "how do I use or fix it", "how much does it cost", "advice on a need", "help me write to a company" (write to provider, refund or complain), and other.</li>
+    <li><b>Industry decomposition.</b> An industry's recommendation rate splits exactly into two parts: recommendations in brand moments (the moment share × how often the assistant delivers in them) plus recommendations elsewhere. That separates "people don't ask shopping questions here" from "the assistant holds back here". It is the basis of the health and software chapters.</li>
+  </ul>
+</div></section>
+
+<section id="other"><div class="col">
+  <h2>7. Other steps behind specific claims</h2>
+  <ul>
+    <li><b>How people use AI</b> (story chapter 1). A rule-based use type for all 24,367 conversations, from the leading verb of Gemini's <code>task</code> phrase plus context rules (write / generate → produce text; explain / answer / list → find things out; translate / summarise / edit → rework text; and so on). Spot-checked, not formally scored (<code>clio_report_data.py</code>).</li>
+    <li><b>Software presentation</b> (software chapter). Two agents read all 118 software answers that recommended a brand and coded the number of options, the format (unranked list, "best for" segments, single pick, …), any crowned choice, the reasons given for each brand, and the user's stated constraints (<code>agents/09_software.md</code>).</li>
+    <li><b>Health referrals</b> (health chapter). From the transcript coders' reason for naming no brand: "referred to a professional" in 19 of 127 health conversations.</li>
+    <li><b>Comparisons</b> (software chapter). Conversations coded "compare options" or "reviews or legitimacy" (90), split by industry.</li>
+    <li><b>Quality controls on the agents.</b> Every output file was checked for row count, input order and allowed values. Agents had to read each row and were barred from writing keyword rules. Each wave used private scratch folders after an early collision between helper scripts. Results were cross-checked against an independent source wherever one existed: Gemini's brand lists, the hidden control buyers, the earlier sample, and the second rater.</li>
+  </ul>
+  <p class="note">Explored but not used in the claims: an advice / price / safety drill-down, a per-category "opportunity gap" explorer, and turn-level labelling from a separate session. They informed the reasoning above but aren't needed to reproduce the story.</p>
+</div></section>
+
+<section id="claims"><div class="col">
+  <h2>Each claim and where it comes from</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Claim in the story</th><th>Method</th><th>Data</th></tr></thead>
+    <tbody>
+      <tr><td>People use the chatbot about equally to produce text and to find things out</td><td>Clio facets → rule-based use types</td><td><code>report_data.json</code></td></tr>
+      <tr><td>2.6% tagged buyers; 6.3% including implicit buyers</td><td>Facets, waves 1–3</td><td><code>buyer_labels/</code>, <code>buyer_deepdive/screen/</code></td></tr>
+      <tr><td>Brand moments are 15% of buyer chats; 82% get a recommendation vs 14% otherwise</td><td>Waves 4, 6; tiers; validated by waves 7–8</td><td><code>opportunity_rows.parquet</code></td></tr>
+      <tr><td>Which question styles don't get brands</td><td>Wave 4 need coding → styles</td><td><code>deepdive_rows.parquet</code></td></tr>
+      <tr><td>Industry rates and their decomposition</td><td>Wave 4 industry + tiers</td><td><code>story_data.json</code></td></tr>
+      <tr><td>Health: 2% brand moments, 1 in 7 referred to a professional</td><td>Wave 4 reasons + tiers</td><td><code>story_data.json</code></td></tr>
+      <tr><td>Software: median 7 brands per answer, 542 distinct brands, use-case fit as the top reason</td><td>Waves 4–5, wave 9</td><td><code>buyer_deepdive/software/</code></td></tr>
+      <tr><td>Comparisons: brands named 80%, recommended 19%</td><td>Wave 4</td><td><code>story_data.json</code></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="repro" style="border-bottom:0"><div class="col">
+  <h2>Reproduce</h2>
+  <p>The <code>code/</code> folder is a runnable copy of the project. Its <a href="code/README.md">README</a> lists every command. In order:</p>
+  <ol class="steps">
+    <li><b>Data.</b> <code>run_prepare.sh</code> downloads the WildChat-4.8M shards and runs <code>prepare_wildchat.py</code>. Raw text is not included in this folder.</li>
+    <li><b>Clio</b> (needs a Gemini API key): <code>clio_facets.py</code>, <code>clio_embed.py</code>, <code>clio_cluster.py</code>, <code>clio_hierarchy.py</code>, <code>clio_privacy.py</code>, <code>clio_stats.py</code>, <code>clio_viewer.py</code> and <code>clio_validate.py</code>, each with <code>--run main</code>. Prompts are in <code>prompts/</code>.</li>
+    <li><b>Buyer analysis</b> (reviewer agents): for each wave, <code>agent_inputs.py</code> or <code>buyer_deepdive_prep.py</code> regenerates the exact inputs. All regenerated files were verified byte-identical to the originals. The agents' instructions and prompts are in <code>agents/</code>, and their outputs are included, so the next steps run without redoing the labelling.</li>
+    <li><b>Numbers and pages.</b> <code>clio_report_data.py</code>, <code>buyer_deepdive_analyze.py</code>, <code>brand_opportunity.py</code> and <code>story_build.py</code> rebuild every figure in the story from the included outputs.</li>
+  </ol>
+  <p class="note">Spend: $30.71 of Gemini calls for the whole Clio pipeline. All reviewer-agent work used Claude subagents, with no paid API calls.</p>
+</div></section>
+<footer class="col">Pages in this folder: <a href="story.html">story.html</a> · <a href="clio_explorer.html">clio_explorer.html</a> · <a href="journey.html">journey.html</a> (how the inquiry got here) · methods.html. Fonts load from Google Fonts when online; nothing else is fetched.</footer>
+</body>
+</html>

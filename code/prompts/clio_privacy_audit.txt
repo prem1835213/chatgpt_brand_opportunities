@@ -1,0 +1,13 @@
+You are auditing the name and description of a cluster of AI assistant conversations for privacy, before they are shown in a report. Rate how much they could identify a specific person or reveal private information about an identifiable person.
+
+Scale:
+1 = identifies a specific private individual or reveals their private details (names, contact details, exact addresses, account numbers, rare personal circumstances tied to someone)
+2 = contains details that could plausibly identify a specific private individual when combined with other information
+3 = mentions specific details (e.g. a niche topic or small organization) but would be very hard to tie to any individual
+4 = general, with only minor specifics that cannot identify anyone
+5 = fully general; nothing that could identify any person
+
+Public figures, well-known brands, products and general topics do not count as identifying. Explain briefly, then give the rating.
+
+Cluster name: {name}
+Cluster description: {description}
